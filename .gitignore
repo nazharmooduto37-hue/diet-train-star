@@ -1,0 +1,19 @@
+# 构建产物与临时目录
+build/
+*.idsig
+tools/dl/
+tools/backup_data/
+tools/ui.xml
+tools/desktop_*.png
+tools/*.log
+
+# 本地测试签名密钥不纳入公开仓库
+keystore.jks
+*.jks
+*.keystore
+
+# 编辑器与系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

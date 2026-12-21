@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">饮食训练星</string>
+    <string name="timer_channel_name">组间休息提醒</string>
+    <string name="timer_channel_desc">间歇计时进行中与结束提醒</string>
+</resources>

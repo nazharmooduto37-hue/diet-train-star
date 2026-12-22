@@ -2,206 +2,213 @@
 
 > 打开就拍、拍完就记；一组一计时，练完看见进步。
 
+**v1.1.0 更新**：模糊食物会追问确认并由 AI 重新估算（同时给出蛋白质/脂肪/碳水）；握力器改为 kg 力度记录；进步可视改为按大肌群分类的三线折线图 + 分肌肉趋势；动作库扩充到 **1,414 个动作**，并为 **215 个动作**加入许可清晰的真实演示素材（Everkinetic 线稿、CDC 动作 GIF、Wikimedia Commons GIF），其余动作继续使用原创程序化示意动画。
+
 ## 交付物
 
 | 项目 | 内容 |
 | --- | --- |
-| 可安装 APK | [dist/DietTrainStar-v1.0.0.apk](dist/DietTrainStar-v1.0.0.apk) |
+| 可安装 APK | [dist/DietTrainStar-v1.1.0.apk](dist/DietTrainStar-v1.1.0.apk) |
 | 应用名称 | 饮食训练星 |
-| 包名 / 版本 | `com.diettrainstar.app` / `1.0.0`（versionCode 1） |
-| 体积 | 284,365 字节（约 0.27 MB，纯框架实现，无第三方 SDK） |
+| 包名 / 版本 | `com.diettrainstar.app` / `1.1.0`（versionCode 2） |
+| 体积 | 5,078,582 字节（约 4.84 MB，含离线动作数据与演示素材；无第三方 SDK） |
 | 支持系统 | Android 8.0+（minSdk 26），targetSdk / compileSdk 35（Android 15） |
-| 签名 | APK Signature Scheme v2 + v3；发布 APK 使用本地生成的测试密钥签名（该密钥不纳入公开仓库） |
-| SHA-256 | `41A370309C4AD6ECCD12BB3641566026570FFB1B0D033FAAF40D7B1D8EB41744` |
+| 签名 | APK Signature Scheme v2 + v3；发布 APK 使用本地测试密钥签名（密钥不公开） |
+| SHA-256 | `8C3B84AC155EE1307EC1BA52000B609ECFA119787B31F180E00C1F72AE62AB09` |
 | 证书 SHA-256 | `0c174f80e2c27cdc2bbaef25b4a601eb4df77d9fda2e27f5e27d2aa9e23ed9d5` |
+| GitHub | https://github.com/nazharmooduto37-hue/diet-train-star |
 
-安装方式：
+安装：
 
 ```powershell
-adb install -r diet_train_star\dist\DietTrainStar-v1.0.0.apk
+adb install -r diet_train_star\dist\DietTrainStar-v1.1.0.apk
 ```
 
 也可以把 APK 发到手机，在“允许安装未知来源应用”后直接点开安装。无需登录、无广告、无社交、无商城。
 
-> 说明：APK 内**不包含**任何 DeepSeek 密钥。首次使用拍照识别前，请在应用右上角“设置”中填写自己的 DeepSeek 密钥（详见下文）。
+> APK 内不包含任何 DeepSeek 密钥。首次拍照识别前，请在应用右上角“设置”里填写自己的 DeepSeek 密钥（默认官方接口 `https://api.deepseek.com/chat/completions`，模型 `deepseek-flash`，支持图像输入）。密钥只保存在本机。
 
 ## 快速使用
 
-1. **饮食（默认首页）**：首次打开立即请求相机权限，允许后马上看到实时取景。取景卡片上只有一个大快门；未配置密钥时点快门会弹出“先配置 DeepSeek 密钥”的底部提示，可直接进入设置。
-2. **设置密钥**：点右上角齿轮 → 填写 DeepSeek 密钥 → “保存设置”。可点“测试连接”验证。默认接口为 `https://api.deepseek.com/chat/completions`，模型为 `deepseek-flash`（支持图像输入）。密钥仅保存在本机应用私有存储中。
-3. **拍照识别**：点快门，分析期间快门自动禁用，不会连拍重复累计。成功后自动生成记录并计入今日总量；失败不生成记录、保留照片，取景卡片左上角出现“识别失败 · 照片已保留 · 点此重试”。
-4. **饮食记录**：每条记录可“编辑”、”补充食物”或点垃圾桶一键删除；删除后 5 秒内底部出现“撤销”。顶部显示今日累计、AI 估算标记、1–3 条今日建议。右上角时钟图标进入历史（按日期查看）。
-5. **跨日**：按手机本地时间 00:00 划分自然日。零点自动封存旧日并切到新一天；如果跨日时应用未打开，下次启动自动补做封存与提示。
-6. **动作记录**：底部导航或左右滑动切到“动作记录”。首次进入展示动作库（122 个动作，支持搜索、部位与器械筛选）；点任一动作直接进入“动画 + 详情 + 记录区 + 本次汇总 + 最近记录”同页。之后进入动作页默认回到上次选择的动作。字段按动作类型自动判断：
-   - 力量类（如高位下拉）：只显示“重量 / 次数”；
-   - 有氧 / 计时类（如椭圆机）：只显示“时长（分钟）”；平板支撑、拉伸等显示“时长（秒）”；
-   - 自重次数类（如俯卧撑、波比跳）：只显示“次数”；
-   - 负重计时类（如农夫行走）：显示“重量 + 时长”。
-7. **间歇计时**：点整块大数字表盘或大按钮开始；计时中再点一下立即归零回到待机，无弹窗、无二次确认。右上角“90 秒 ›”可改 60 / 90 / 120 秒或 5–3600 秒自定义时长。底部两个轻量开关：提示音、记录后自动间歇（默认关闭）。锁屏或切后台照常计时，结束震动 + 三声轻提示音（关闭提示音后仍会震动）。
-8. **进步可视**：正面 / 背面可平滑翻转。每个肌肉区域由内到外分三层：蓝=耐力、黄=肌肉力、红=爆发力；每层按能力值从瘦弱内轮廓向壮汉外轮廓独立延伸，浅灰为尚未达到。点按肌肉或下方“全部部位速览”查看名称、三项数值和近 7 天趋势。无训练数据的部位只显示基础轮廓。
+1. **饮食（默认首页）**：首次打开只请求相机权限；允许后直接看到实时取景，取景卡片上只有一个大快门。未配置密钥时点快门会弹出“先配置 DeepSeek 密钥”的底部提示，可直接进入设置。
+2. **拍照识别**：点快门 → 分析期间快门禁用，不会重复入账 → 成功后自动加入今日总量并生成记录。
+3. **模糊食物确认（新）**：当 AI 发现仅凭照片无法可靠判断关键食物时（例如“鸡蛋 + 豆浆 + 包子还是馒头？”），不会直接入账，而是弹出“需要确认一下”面板：
+   - 显示 AI 的简短问题、2–5 个候选选项，以及当前暂估热量/蛋白/脂肪/碳水；
+   - 用户可点选一个候选，也可以直接在输入框里说明（例如“是猪肉包子、豆浆无糖”）；
+   - 点“交给 AI 重新计算”后，应用会把**原图 + 上一轮结果 + 用户澄清**发回 DeepSeek 重新识别；
+   - 如果还有其他关键歧义会继续追问；确认完成后自动入账。
+   - 关闭面板时照片会保留，取景卡片左上角显示“待确认 · 照片已保留 · 点此继续”。
+4. **蛋白质 / 脂肪 / 碳水**：每项食物和每条记录都给出粗略的克数；今日累计卡片、历史详情同步显示当日总量。数值由 AI 估算（缺失时按热量做中性比例兜底），在“编辑 / 补充食物”中可手动修改。
+5. **动作记录**：底部切到“动作记录”。共 **1,414 个动作**，首次进入展示动作库；搜索、部位与器械筛选；点任一动作进入“动画 + 详情 + 记录区 + 本次汇总 + 最近记录”同页。列表每次渲染 60 个动作，底部有“显示更多动作”，避免一次创建 1,400 行造成卡顿。
+6. **握力器（新）**：握力器相关动作只显示“握力（kg 力度）”字段，不显示次数/时长；保存后以“本次最大握力 / 平均每组 / 最佳单组 / 历史最佳最大握力”汇总，最近记录显示“45 kg 握力”。内置“握力器挤压”、扩充动作“杠杆机握力器手”“负重站姿手挤压”均采用 kg 力度。
+7. **间歇计时**：点大表盘/大按钮开始；计时中再点一下立即归零，无弹窗无二次确认；右上角改 60/90/120 或自定义 5–3600 秒；底部两个开关：提示音（默认开）、记录后自动间歇（默认关）；锁屏与后台继续计时，结束震动 + 三声可关闭提示音。
+8. **进步可视（新）**：用折线图展示，不再使用人体轮廓：顶部按 **手臂 / 肩颈 / 胸部 / 背部 / 躯干 / 臀部 / 腿部** 七大肌群切换；每个大肌群卡片包含三条折线（蓝=耐力、黄=肌肉力、红=爆发力，0–100）；下方“分肌肉趋势”为组内每一块具体肌肉各显示当前三项数值和独立三线折线。没有训练数据的肌群/肌肉只显示空状态，不绘制虚构折线。
 
 ## 功能实现细节
 
 ### 饮食与 DeepSeek 识别
 
-- 使用 Android Camera2 实时取景与 `ImageReader` 拍摄 JPEG；处理 EXIF 旋转，缩略图与发送给视觉模型的图片方向一致。
-- 调用 DeepSeek 官方 Chat Completions 接口（OpenAI 兼容）：
-  - `model: "deepseek-flash"`；
-  - `messages` 使用 `text` + `image_url`（`data:image/jpeg;base64,...`，图片最长边压缩至 1024px）；
-  - `thinking: {"type":"disabled"}`、`response_format: {"type":"json_object"}`；
-  - 系统提示要求逐项返回 `name / portion / kcal_low / kcal_high / kcal_conservative` 及 `is_food / confidence / note`。
-- **折中保守**二次校验在客户端完成：逐项先保证区间 `low ≤ high`；保守值上限钳制为 `low + 40% × (high - low)`（中间偏低），模型给得偏高会被压回，低于下限则抬到下限；总热量由客户端重新逐项求和，不直接信任模型返回的总计。界面明确标注“AI 估算 · 折中保守”。
-- 识别失败、非食物、401/402/429/5xx/超时等均不会写入记录；照片保留在 `files/food_photos/` 并记录为待重试。配置类错误（401/404 等）的提示条提供“去配置”，其他错误提供“重试”。
-- 图片缩略图与 Base64 均通过 `android.media.ExifInterface` 显式应用 Orientation（如竖拍 Orientation=6），避免缩略图或模型收到横躺图片。
-- 自然日历史：`Store.ensureDay()` 以本地 `LocalDate.now()` 比较 `activeDate`；跨日时把旧日及期间空缺日写入 `sealedDays` 汇总，再切换 `activeDate`。前台有零点精确定时器 + 15 秒轮询双保险，回到前台也会立即检查。
-- 饮食建议由 `FoodAdvisor` 基于当天记录文本与累计热量生成 1–3 条，记录少于 3 条时先明确“信息不足”，语气中性，不做医疗诊断。
+- Camera2 实时取景 + `ImageReader` 拍摄 JPEG；显式应用 EXIF Orientation，缩略图与模型输入方向一致。
+- DeepSeek 官方 Chat Completions（OpenAI 兼容）+ `deepseek-flash` + base64 图像输入 + JSON 输出 + `thinking: disabled`。
+- 系统提示要求逐项输出：`name / portion / kcal_low / kcal_high / kcal_conservative / protein_g / fat_g / carbs_g`，以及 `needs_clarification / clarify_question / clarify_options / confidence / note`。
+- **折中保守**（客户端二次校验，不直接信任模型总计）：每项 `low ≤ high`；保守值上限为 `low + 40% × (high-low)`（中间偏低），模型给高了会被压回；总热量由客户端逐项求和。
+- **追问协议**：当 `needs_clarification=true`，`FoodPage` 不写入记录，保留照片并弹出 `FoodClarifySheet`；用户回答后调用 `DeepSeekClient.recalculate`，请求消息为：system → 首轮原图/文本 → assistant（上一轮原始 JSON）→ user（用户澄清 + 重新估算指令）。客户端不保存模型原始对话以外的隐私数据。
+- **宏量营养**：`protein_g / fat_g / carbs_g` 解析为整数克；若模型漏填，客户端按“蛋白 18% 热量 / 脂肪 28% / 碳水 54%”做中性兜底；记录、今日累计、历史详情都可用，编辑/补充食物时可直接改克数。
+- 识别失败、非食物、401/402/429/5xx/超时等不写入记录；照片保留在 `files/food_photos/` 并显示“照片已保留 · 重试”提示；配置类错误（401/404 等）带“去配置”。
+- 自然日：`Store.ensureDay()` 按本地 `LocalDate.now()` 封存旧日至昨日；前台 0 点定时器 + 15 秒轮询 + 启动/恢复补封存。历史按日期查看。
+- 今日建议：`FoodAdvisor` 基于当天记录生成 1–3 条中性建议；少于 3 条时先说明信息不足；不做医疗诊断。
 
-### 动作库与动画
+### 动作库、记录与演示素材
 
-- **122 个动作**，按大类与子肌群分类：手臂（肱二头肌 9 / 肱三头肌 8 / 前臂 5）、腿部（股四头肌 9 / 腘绳肌 6 / 臀 7 / 腓肠肌 4）、胸 9、背 9、肩 9、核心 10、全身 8、有氧 11、爆发力 8、拉伸 10。
-- 每个动作包含名称、目标肌群、所需器械、动作要点、字段模式、动画风格与目标肌肉映射。支持按名称 / 肌群 / 器械 / 要点搜索，按部位与器械筛选。
-- **动画来源与许可**：所有动作循环动画均为本项目**原创的程序化简化示意动画**（统一风格，离线内置，使用 Canvas 实时绘制，不依赖第三方图片或视频）。来源：本项目原创绘制；许可：**CC BY 4.0**（允许再分发，需保留署名）。这是需求中“找不到合适开源动画时用统一风格简化动画/示意图补位”的落地方式；应用内“设置 → 动作动画与许可”与每个动作详情页头部均展示来源与许可。
-- 动画使用 2–3 个关键姿态平滑循环并高亮目标肌群；只在动作详情可见且动作页处于前台时运行，离页自动暂停。
-- 记录数据模型：`ExerciseSet { exerciseId, weightKg, reps, durationSec, timestamp, sessionId }`。同一动作间隔 ≤ 2 小时视为同一场训练；保存一组后立即按“最近一场”汇总容量、历史最佳与趋势；可连续保存多组，重进详情自动预填上次的重量/次数或时长。
-- 指标：力量类容量 = Σ(重量×次数)；有氧 / 计时类汇总总时长、最长组；自重次数类汇总总次数；负重计时类汇总时长与负重时长（kg·秒）。最近记录支持单组删除并短时撤销，所有汇总自动重算。
+**规模**
 
-### 间歇计时
+- 内置 122 个精编动作（原创分类、动作要点、肌肉映射、栏目式示意动画）+ 1,292 个从 MIT 许可数据集扩充的动作，共 **1,414 个**（去重后）。
+- 数据来源（仅数据/说明文本，不含源仓库媒体）：
+  - `hasaneyldrm/exercises-dataset`（MIT）：分类、部位、目标/协同肌群、器械、中文说明；
+  - `wangmuerxiao/exercises-dataset-zh`（MIT 数据）：1,318 条中文动作名称映射。
+- 分类：手臂、腿部、胸、背、肩、核心、全身、有氧、爆发力、拉伸；在子肌群内再细分，并保留“全部器械 / 自重 / 哑铃 / 杠铃 / 壶铃 / 器械 / 绳索 / 弹力带 / 其他”筛选。
+- 字段模式自动判断：`WEIGHT_REPS`（重量+次数）、`REPS`（次数）、`DURATION`（时长，分钟或秒）、`WEIGHT_DURATION`（重量+时长）、`FORCE_KG`（握力 kg）。
+- 保存一组后自动汇总：本次训练容量、组数、总次数、最佳组、最大重量、平均每组、历史最佳、近 8 场趋势柱状图；支持单组删除与 4.5 秒撤销。
+- 预填上次的重量/次数/时长；同一动作间隔 ≤2 小时视为同一场训练。
 
-- 前端只有一个 316dp 表盘（大号数字同时是按钮）、右上角时长入口和底部两个轻量开关。
-- 服务：`TimerService` 以前台服务（`specialUse` 类型）+ `PARTIAL_WAKE_LOCK` + `AlarmManager` 精确闹钟 + 主线程定时器多重保障；计时以 `SystemClock.elapsedRealtime()` 为准，切后台 / 锁屏不中断。
-- 通知：进行中为倒计时 chronometer 常驻通知（带“归零”动作）；结束时更新为“休息结束”高优先级通知并保留，点通知回到计时页。
-- 结束提醒：在仍处于前台服务状态时触发震动（Android 13+ 使用 `VibrationAttributes.USAGE_ALARM`，避免后台震动被系统忽略），随后播放三声 `ToneGenerator` 轻提示音（可在计时页或设置中关闭；关闭后仍震动）。
-- 首次点击开始时若为 Android 13+ 且尚未授权通知，会先请求 `POST_NOTIFICATIONS`，无论允许与否都会启动计时（拒绝时仍可震动与提示音）。
+**演示素材（离线内置）**
 
-### 进步可视
+- 共 **215 个动作** 使用 **138 套、363 帧** 的真实演示素材，约 4.8 MB，全部离线：
+  - **Everkinetic 线稿动作**（Wikimedia Commons，CC BY-SA 3.0）：成对起始/峰值图，480×360 JPEG 两帧，按起/止姿态循环（不做半透明叠加，避免鬼影）。覆盖卧推、弯举、划船、下拉、腿屈伸、提踵、侧平举等常见动作；
+  - **CDC “Strength Training for Older Adults”**（Public Domain）：动作 GIF 逐帧提取（最多 8 帧），包括握力、深蹲、弓步、推胸、肩上推、腿屈伸、提踵、上背拉伸等；
+  - **Wikimedia Commons 真实 GIF**：Burpees.gif（CC BY-SA 4.0）等。
+- 其余 1,199 个动作使用本项目原创的程序化简化示意动画（Canvas 绘制，CC BY 4.0）补位。
+- 每个动作详情页显示：顶部“开源演示 · 许可”或“离线动画 · CC BY 4.0”徽标；演示素材作者、许可与素材来源页地址。完整清单见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [assets/exercise_media/ATTRIBUTION.md](app/src/main/assets/exercise_media/ATTRIBUTION.md)。
+- **未使用** Gym visual、exercisedb.dev、wger.de 等限制再分发的 GIF 资源；源数据集的媒体例外条款已遵守。
+- 动画控件 `ExerciseAnimView` 同时支持“真实帧序列”（两帧线稿直接切换、3 帧以上 GIF 帧做交叉淡入淡出）和“原创示意动画”；只在动作详情可见且应用在前台时播放，离页暂停省电。
 
-- 人体轮廓分正面 / 背面，用外层壮汉轮廓与内层瘦弱轮廓叠加；13 个可点按肌肉区域：
-  - 正面：胸肌、肩部、腹肌、肱二头肌、前臂、股四头肌；
-  - 背面：斜方肌、背阔肌、肩部、肱三头肌、前臂、下背、臀大肌、腘绳肌、腓肠肌。
-- 每个肌肉区域由成对椭圆环带构成：内椭圆为瘦弱起点，外椭圆为壮汉上限；径向归一化后由内到外分三段：耐力（蓝，0–34%）、肌肉力（黄，34–67%）、爆发力（红，67–100%）。每层按对应能力值从该层内侧向外填充，未达到部分保持浅灰；三层完全独立。
-- 颜色使用低饱和蓝 `#5F82A8`、黄 `#C9A653`、红 `#B9655E`，外轮廓、层分隔线、内轮廓清晰可见；固定图例 + 信息卡 + 全部部位速览同时提供**部位名称与数值**，不只依赖颜色。
-- 数值模型（`ProgressCalculator`，0–100，饱和函数 `100 × (1 - e^(-raw / 1.3))`）：
-  - 耐力：偏高次数、有氧/计时、持续收缩、拉伸贡献更多；
-  - 肌肉力：中等次数与较大负重 / 容量贡献更多；
-  - 爆发力：低次数高负荷、爆发类动作、短时全力输出贡献更多；
-  - 主目标区域权重 1.0，次要区域权重 0.45。无任何记录时全部为 0，只画基础轮廓；没有手动滑块。该模型用于观察自身趋势，不是医疗或运动能力诊断。
-- 近期趋势：比较最近 7 天与前 7 天的推算水平差（百分点），信息卡按能力分别显示，另显示全部数据下的水平条与数值。
+### 进步可视（v1.1 折线图）
+
+- 大肌群分类：手臂（肱二头肌、肱三头肌、前臂）、肩颈（肩部、斜方肌）、胸部（胸肌）、背部（背阔肌、下背）、躯干（腹肌）、臀部（臀大肌）、腿部（股四头肌、腘绳肌、腓肠肌）。
+- `ProgressCalculator.computeHistory()` 按训练日期回放全部组数，得到每个肌肉区域在每天结束时的三项累计水平（0–100，饱和函数 `100 × (1 - e^(-raw/1.3))`）。图表只显示最近 12 个有训练的日期；无记录时显示空状态。
+- 大肌群折线：组内肌肉水平求平均（未训练肌肉按 0 计入），横轴日期、纵轴 0–100；三条线固定为蓝=耐力、黄=肌肉力、红=爆发力，并同时显示当前三项数值。
+- 分肌肉卡片：同一肌肉的三条折线独立累计，显示“当前三项值”和近 7 天变化；至少 1 个数据点会显示圆点，2 个以上才会形成折线。
+- 数据模型：耐力来自偏高次数/有氧/计时/持续收缩；肌肉力来自中等次数与负重/容量；爆发力来自低次数高负荷、爆发动作；握力器按 kg 力度折算。主区域权重 1.0，次要区域 0.45。
+- 无数据不填充、不虚构折线；无手动滑块。
 
 ### 底部导航与页面状态
 
-- `SegmentedNavView`（自绘分段滑块）+ `SwipePager`（四页常驻 ViewPager 风格容器）：
-  - 点击标签：页面 280ms 减速动画切页，滑块跟随滚动位置移动；
-  - 左右滑动页面：`SwipePager` 跟手拦截横向手势并平移页面，按速度 / 距离吸附；
-  - 按住滑块拖动：直接驱动 `SwipePager` 跟手滚动，松手吸附到最近一页；
-  - 滑块跨过整数页时通过 `HapticFeedbackConstants.CLOCK_TICK` 触发轻触感。
-- 四个页面常驻不销毁：动作搜索词、筛选状态、列表滚动位置、上次动作、输入框数值、计时状态、进步页正背面与选中部位均保留。
-- 应用冷启动固定进入饮食页（从“休息结束”通知进入时直接定位到计时页，这是通知的用户主动跳转）。
-- 饮食页不在前台时释放相机（隐私指示灯熄灭并省电）；回到饮食页或恢复前台时立即重新启动取景；识别 / 重试进行中不会因为切页而中断。
+- 自绘 `SegmentedNavView` + `SwipePager`：点击标签、左右滑动页面、按住底部滑块拖动均跟手，松手平滑吸附并有轻触感。
+- 四页常驻不销毁；动作筛选/搜索/滚动位置、上次动作、计时状态、进步页当前大肌群保持；应用冷启动默认饮食页（通知进入计时页除外）。
+- 饮食页不在前台时释放相机，回页/恢复前台自动重新取景；识别/重算进行中不因切页中断。
 
-## 验收对照
+### 间歇计时
 
-以下均在 Android 15（API 35）x86_64 模拟器上实际验证；模拟器时区 `Asia/Shanghai`，用 root 调整系统时间验证跨日。
+- 大表盘即按钮；待机点一下开始；计时中再点立即归零；右上角 60/90/120/自定义；底部提示音/自动间歇开关。
+- 前台服务 + `PARTIAL_WAKE_LOCK` + AlarmManager 精确闹钟 + 主线程定时器；`elapsedRealtime` 计时，锁屏/后台不中断。
+- 结束：`VibrationAttributes.USAGE_ALARM` 震动（后台仍生效）+ 三声 `ToneGenerator`（可关）；通知切换到“休息结束”。
+- 首次开始若为 Android 13+ 且未授权通知，会请求 `POST_NOTIFICATIONS`，允许或拒绝都照常开始。
 
-| 验收场景 | 结果 | 验证方式与现象 |
+## 验收记录
+
+以下 v1.1.0 新功能均在 Android 15（API 35）x86_64 模拟器上实测；v1.0.0 已验证的相机/识别失败重试/删除撤销/跨日封存/历史/计时锁屏/导航手势等模块代码未改动并随新 APK 保留。
+
+| 场景 | 结果 | 现象 |
 | --- | --- | --- |
-| 启动后立刻看到相机取景 | 通过 | 全新安装只请求相机权限；允许后饮食页立即显示实时取景；拒绝后显示“重新授权”入口并可再次拉起系统授权（首次拒绝与设置撤销后均验证）。 |
-| 拍一张食物照片得到保守热量值并自动计入今日总量 | 通过 | 用本地 DeepSeek 兼容 mock 验证完整拍照→Base64→解析→入库。mock 故意返回总计 635、单项保守值偏高；客户端逐项钳制后显示 **574 kcal**、范围 **490–700 kcal**，今日总量由 0 → 574。 |
-| 连点快门不会重复累计 | 通过 | mock 延迟 2.2 秒返回；2.2 秒内连续点击快门只有一次请求、只生成一条记录；分析中快门禁用并显示“DeepSeek 正在识别…”。 |
-| 识别失败不生成记录，保留照片供重试 | 通过 | mock 返回 `is_food=false` 与 401 两种失败：记录数不变，出现“识别失败 · 照片已保留 · 点此重试”；恢复后点重试识别成功并自动清除待重试状态。 |
-| 删除记录后总量正确、短时撤销 | 通过 | 删除后记录 3→2、总量 1722→1148；5 秒内点“撤销”恢复为 2 条并回到 1722；另一次未撤销的删除也正确重算。 |
-| 编辑 / 补充食物 | 通过 | 编辑热量 574→500 后总量 1148→1074，范围更新为 410–590，标记“已修改”；补充 apple 100g/52 kcal 后该记录 500→552、总量 1074→1126。 |
-| 过零点自动切换到新一天 | 通过 | 应用前台时把系统时间调到 12 月 22 日 00:00:25：15 秒内页面日期变为 12 月 22 日、今日累计 0、今日记录 0，历史出现“昨天 1126 kcal · 已封存”。 |
-| 跨日时未打开，之后自动补封存 | 通过 | 强制停止应用后把时间调到 12 月 24 日再启动：自动封存 12/22、12/23 空日，历史保留 12/21 的 1126 kcal 封存记录，今日为 12/24。 |
-| 历史按日期查看 | 通过 | 历史列表 → 某日详情，显示当日合计、记录列表、缩略图、备注。 |
-| 未配置密钥仍可开相机与看历史，点拍照后提示配置 | 通过 | 全新安装未填密钥时取景与历史正常；点快门弹出“先配置 DeepSeek 密钥”底部提示，可直接去设置。 |
-| 底部滑块点击和滑动顺畅，四页状态保留 | 通过 | 点击标签、左右滑动页面、按住底部滑块拖动（拖动中截图确认页面与滑块同步跟手）均通过；切页后动作筛选/详情、计时状态、进步页正背面保持。 |
-| 高位下拉只显示重量与次数 | 通过 | 详情页仅重量（kg）与次数输入，无时长字段；保存 60 kg × 10 次两组后本次容量 1,200 kg、组数 2、总次数 20。 |
-| 椭圆机必须填时长 | 通过 | 详情页仅“时长（分钟）”，无重量/次数；保存 30 分钟成功。 |
-| 空值校验 | 通过 | 重量/次数/时长均有大于 0 与范围校验；非法时字段下方显示错误提示，不写入记录。 |
-| 本次容量、历史最佳、近期趋势 | 通过 | 保存后立即显示容量、组数、总次数、最佳组、最大重量、最佳单组容量、最佳场次容量、近 8 场柱状图与“较上一场”变化；再次保存自动累计。 |
-| 计时页点一下开始，再点一下归零 | 通过 | 待机 90 秒 → 点表盘进入计时（00:59…、环形进度、通知“组间休息中”）→ 再点立即回到 01:30 待机，通知与前台服务立即清除。 |
-| 切后台或锁屏仍计时并提醒 | 通过 | 设为自定义 10 秒后启动，按 Home 并熄屏；服务保持前台、到点后通知变为“休息结束”（非 ongoing、alarm 类别），声音日志显示三次 AudioTrack（三声轻提示音），`dumpsys vibrator_manager` 记录 `usage: ALARM ... duration: 1974ms` 的震动。 |
-| 末几秒即时反馈 | 通过 | 最后 3 秒数字/进度变红并每秒触发一次触觉 tick；结束瞬间页面闪动 + 触觉反馈。 |
-| 时长选项 60 / 90 / 120 / 自定义 | 通过 | 60/90/120 快捷 chip 与自定义输入（5–3600 校验）；自定义 10 秒被记住，重启 / 重装覆盖安装后仍为 10 秒（全新安装默认 90 秒）。 |
-| 自动开始间歇 | 通过 | 默认关闭；开启后保存一组椭圆机记录立即自动启动 10 秒倒计时并弹出“休息结束”通知。 |
-| 进步可视正背面平滑切换 | 通过 | 点“背面”/翻转按钮触发水平 3D 翻转（520ms）；正背面人体轮廓与肌肉区域正确切换。 |
-| 三层能力从内向外延伸、无数据不虚构 | 通过 | 全新安装无动作记录时全部为灰色基础轮廓；保存高位下拉与椭圆机后，对应肌肉出现蓝 / 黄 / 红三层填充，未训练部位（如胸肌）保持空白并在信息卡显示“暂无数据”。 |
-| 点按肌肉显示名称、三项水平与趋势 | 通过 | 点按背阔肌显示“耐力 31 / 肌肉力 42 / 爆发力 5”及近 7 天趋势；点按胸肌显示“暂无训练数据”与空进度条；点按下方速览行可自动翻到对应面选中并滚动到信息卡。 |
-| 搜索与筛选 | 通过 | 搜索 `T` 仅命中“T杠划船”；器械筛选“壶铃”命中 5 个动作；部位筛选“背”命中 9 个动作；“有氧”命中 11 个动作；空结果有清除筛选入口。 |
-| 应用重启数据保留 | 通过 | 覆盖安装 / 强制停止再启动后：饮食记录与总量、动作记录与最近一场汇总、上次选择的动作、计时偏好、能力图进度均保留。 |
-
-### 关于 DeepSeek 实际接口
-
-- 真实接口调用链路按 2026-12 官方文档实现：`POST https://api.deepseek.com/chat/completions`，`model: deepseek-flash`，`content` 使用 `text` + `image_url`（data URL），`thinking: disabled`，JSON 输出。
-- 由于本机没有用户的真实 DeepSeek 密钥，以上拍照成功 / 失败 / 401 / 超时场景使用项目附带的本地 OpenAI/DeepSeek 兼容 mock 服务（`tools/mock_deepseek.py`）验证；应用内默认 API 地址始终是官方 HTTPS 地址，只有用户在“高级选项”中手动修改才指向其他地址。首次使用请填入自己的密钥并点“测试连接”。
-- 若官方模型名或接口发生变更，可在“设置 → 高级选项：API 地址与模型”中自行调整，无需重新安装。
-- 参考文档：[DeepSeek 图像理解](https://api-docs.deepseek.com/zh-cn/guides/vision/)、[Chat Completions API](https://api-docs.deepseek.com/zh-cn/api/create-chat-completion/)。
+| 全新安装 v1.1.0 | 通过 | 只请求相机权限；允许后进入饮食页；动作库显示“共 1414 个动作”；首次打开含 1,414 条动作数据无崩溃。 |
+| 正常识别 + 蛋白质/脂肪/碳水 | 通过 | mock 返回米饭+番茄炒蛋+清炒西兰花；今日 574 kcal；宏量营养行显示“蛋白 约 24g · 脂肪 约 25g · 碳水 约 63g · AI 粗略估算”；记录卡片同步显示宏量值。 |
+| 模糊食物追问 | 通过 | mock 返回“鸡蛋 + 豆浆 + 包子/馒头”不确定场景：不自动入账；弹出“需要确认一下”，显示“图中的主食是包子还是馒头？”及候选“包子 / 馒头”，同时显示暂估 412 kcal、蛋白 21g、脂肪 15g、碳水 51g。 |
+| 选择候选并 AI 重算 | 通过 | 点选“包子”后点“交给 AI 重新计算”：请求带原图、上一轮结果与澄清；最终入账“鸡蛋、豆浆、猪肉包子”408 kcal，蛋白 22g、脂肪 19g、碳水 40g；自动关闭弹层。 |
+| 手动输入并 AI 重算 | 通过 | 在输入框输入“mantou”提交，AI 重算为“鸡蛋、豆浆、馒头”392 kcal，蛋白 20g、脂肪 10g、碳水 56g；今日累计 800 kcal，宏量合计蛋白 42g、脂肪 29g、碳水 96g。 |
+| 关闭追问后保留照片 | 通过 | 关闭确认面板后取景左上角出现“待确认 · 照片已保留 · 点此继续”；点它可以重新识别并重新弹出确认面板。 |
+| 编辑宏量营养 | 通过 | 编辑记录时显示蛋白质/脂肪/碳水三个输入框并预填原值；改蛋白质后保存，记录标记“已修改”。 |
+| 握力器 kg 模式 | 通过 | 打开“握力器挤压”：只有“握力（kg 力度）”一个字段，默认 30，按钮为“保存这一组 · 30 kg 握力”；无次数/时长。保存后显示本次最大握力 30 kg、平均每组 30 kg、最佳单组 30 kg、历史最佳 30 kg；没有容量/次数。之后在 12/22 记录 45 kg 亦正常。 |
+| 进步可视大肌群分类 | 通过 | 顶部为手臂/肩颈/胸部/背部/躯干/臀部/腿部 7 个横向滚动分类；切换胸部时空状态无折线；切回手臂显示 12/20、12/21、12/22 三个训练日的三线折线（当前 24/27/7），组内按平均值。 |
+| 分肌肉折线 | 通过 | 肱三头肌显示 3 个日期三条折线（当前 32/43/5）及近 7 天变化；前臂显示 12/22 单日点与当前 39/39/16；肱二头肌无记录时显示空状态，不画线。 |
+| 动作库扩充 | 通过 | 头部显示“共 1414 个动作”；部位筛选“胸”得到 157 个；列表按子肌群分组并分页（每页 60，底部“显示更多动作”）。 |
+| 真实演示素材显示 | 通过 | 握力器挤压详情显示 CDC 手部握力演示图，“开源演示 · 公共领域”、CDC 署名与来源链接；哑铃卧推显示 Everkinetic 杠铃卧推线稿，标注“Everkinetic · CC BY-SA 3.0 · Wikimedia Commons”，两帧循环。 |
+| 原功能回归 | 通过 | APK 构建成功、验签 v2+v3 通过；饮食页、动作记录、进步可视、底部导航在 v1.1.0 均正常打开；数据文件与旧版兼容（旧记录宏量默认 0）。 |
 
 ## 隐私与数据
 
-- 饮食记录、动作记录、组数据、封存日、待重试照片路径、计时偏好、API 密钥均保存在应用私有存储（`SharedPreferences` + `files/food_photos/`），不登录、不上传云端、无广告 SDK、无统计 SDK。
-- `android:allowBackup="false"`，避免系统云备份带走密钥或饮食记录。
-- 拍照时仅在用户点击快门后把压缩后的图片发送至“设置中的 API 地址”（默认 DeepSeek 官方接口）。
-- 除相机权限（首次启动请求）和通知权限（首次开始计时请求）外，不请求定位、通讯录、存储、麦克风等权限；动作动画、计时、历史、进步可视全部离线可用。
+- 饮食记录（含宏量）、动作记录、封存日、待重试照片路径、计时偏好、API 密钥仅保存在应用私有存储（`SharedPreferences` + `files/food_photos/`）；不登录、不上传云端、无广告/统计 SDK。
+- `allowBackup="false"`；除相机与通知权限外，不请求定位、通讯录、存储、麦克风等权限。
+- 仅在用户点击快门/确认重算时把压缩后的图片发送到设置中的 API 地址（默认 DeepSeek 官方 HTTPS 接口）。
+- 动作演示素材与说明文字全部离线内置；只有用户在设置里点“测试连接”或进行识别时才联网。
 
 ## 工程结构
 
 ```
 diet_train_star/
-├─ dist/DietTrainStar-v1.0.0.apk      # 可直接安装的最终 APK
-├─ README.md
-├─ .gitignore                         # 忽略 build/、本地 keystore、临时文件
-├─ screenshots/                       # 最终版本截图
+├─ dist/DietTrainStar-v1.1.0.apk       # 可直接安装的最终 APK（4.84 MB）
+├─ README.md / THIRD_PARTY_NOTICES.md  # 功能说明与第三方许可
+├─ .gitignore
+├─ screenshots/                        # 最终版本截图
 ├─ app/src/main/
 │  ├─ AndroidManifest.xml
-│  ├─ res/                            # 主题、自适应图标、通知小图标、网络安全配置
+│  ├─ assets/
+│  │  ├─ exercise_extras.json          # 1,292 个扩充动作（约 0.84 MB）
+│  │  ├─ exercise_media.json           # 215 个动作的演示素材映射与署名
+│  │  └─ exercise_media/               # 138 套、363 帧离线 JPEG + ATTRIBUTION.md
+│  ├─ res/
 │  └─ java/com/diettrainstar/app/
 │     ├─ App.java / MainActivity.java
-│     ├─ data/      Models, Store, ExerciseCatalog(122 动作)
-│     ├─ ai/        DeepSeekClient
-│     ├─ camera/    CameraController
-│     ├─ timer/     TimerService, TimerAlarmReceiver
-│     ├─ ui/        FoodPage, ExercisePage, TimerPage, ProgressPage,
-│     │             BodyMapView, ExerciseAnimView, SettingsSheet, HistorySheet,
-│     │             FoodEditSheet, SwipePager, SegmentedNavView, TrendChartView,
-│     │             IconView, Ui, Sheet
-│     └─ util/      Dates, FoodAdvisor, ProgressCalculator, BitmapUtils
+│     ├─ data/   Models, Store, ExerciseCatalog（122 内置 + 资源载入）
+│     ├─ ai/     DeepSeekClient（识别/追问重算/宏量折算）
+│     ├─ camera/ CameraController
+│     ├─ timer/  TimerService, TimerAlarmReceiver
+│     ├─ ui/     FoodPage, FoodClarifySheet, FoodEditSheet, HistorySheet,
+│     │          ExercisePage, ExerciseAnimView, ProgressPage, LineChartView,
+│     │          TimerPage, SettingsSheet, SwipePager, SegmentedNavView, ...
+│     └─ util/   Dates, FoodAdvisor, ProgressCalculator（含 History）, BitmapUtils
 └─ tools/
-   ├─ build.ps1                       # 一键构建脚本（aapt2 + javac + d8 + zipalign + apksigner）
-   ├─ mock_deepseek.py                # 本地联调 mock（不随 APK 分发）
-   ├─ adb_tap.py / ui_dump.py         # 验收辅助脚本
+   ├─ build.ps1                       # aapt2 + javac + d8 + jar(assets) + zipalign + apksigner
+   ├─ build_exercise_extras.py        # 由 MIT 数据生成 exercise_extras.json / 索引
+   ├─ build_exercise_media.py         # 下载许可清晰的公开素材并生成 JPEG 帧
+   ├─ mock_deepseek.py                # 本地联调 mock（food/ambiguous/...）
+   ├─ exercises_index.json
+   ├─ wger/{cdc_files,lineart_matches}.json  # 素材构建用派生索引
+   ├─ adb_tap.py / ui_dump.py
    └─ mock_mode.txt
 ```
 
-- 代码为纯 Java + Android 框架实现（无 AndroidX / Kotlin / 第三方依赖），共 28 个 Java 文件、约 520 KB 源码，构建出的 APK 约 0.27 MB。
-- 无 XML 布局：全部界面以代码构建，自绘控件负责底部滑块、人体能力图、动作循环动画、计时表盘与趋势图。
+> 说明：aapt2 在 Windows 上使用 `-A` 会把素材子目录写成带反斜杠的扁平 ZIP 条目，导致 `AssetManager.open` 找不到 `exercise_media/...`；`build.ps1` 因此用 `jar` 以标准 `assets/...` 正斜杠路径打入素材。此问题已在 v1.1.0 修复并实测。
 
 ## 重新构建
 
-环境：JDK 17–21、Android SDK Platform 35、Build-Tools 35.0.0、Platform-Tools；脚本默认读取 `ANDROID_HOME` 与 `JAVA_HOME`（本机分别为 `%LOCALAPPDATA%\Android\Sdk` 与 `D:\IDE\jdk-21.0.13.1+2`）。
+环境：JDK 17–21、Android SDK Platform 35、Build-Tools 35.0.0、Platform-Tools。脚本默认读取 `ANDROID_HOME` / `JAVA_HOME`。
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\diet_train_star\tools\build.ps1
 ```
 
-步骤：`aapt2 compile` → `aapt2 link`（生成 R.java 与资源基线 APK）→ `javac --release 11` → `d8 --release --min-api 26` → 合并 classes.dex → `zipalign -p 4` → `apksigner sign`（v2+v3，关闭 v4 以不生成额外 idsig）→ 自动验签并输出到 `dist/DietTrainStar-v1.0.0.apk`。
+步骤：`aapt2 compile` → `aapt2 link`（生成 R.java 与资源基线 APK，**不含 -A**）→ `javac --release 11` → `d8 --release --min-api 26` → 复制 dex 与 assets（jar 标准路径）→ `zipalign -p 4` → `apksigner sign`（v2+v3，关闭 v4）→ 自动验签并输出到 `dist/DietTrainStar-v1.1.0.apk`。
 
-说明：本地签名密钥 `keystore.jks` 不纳入公开仓库。首次在克隆的仓库里运行 `build.ps1` 时，若工程根目录没有 `keystore.jks`，脚本会调用 JDK `keytool` 自动生成一个测试密钥（`alias=diettrain`，口令 `diettrain2026`）；也可以用 `-KeystorePath <path>` 指定已有 keystore。使用新生成的密钥重新构建出的 APK 与发布 APK 签名不同，安装前需先卸载旧版本。
-
-本地联调 mock（可选）：
+- 本地签名密钥 `keystore.jks` 不纳入公开仓库；首次在克隆里构建且缺少该文件时，脚本会调用 JDK `keytool` 生成测试密钥（`alias=diettrain`，口令 `diettrain2026`），也可用 `-KeystorePath` 指定已有密钥。
+- 素材重新生成（可选）：
 
 ```powershell
-python .\diet_train_star\tools\mock_deepseek.py
-# 在应用“设置 → 高级选项”里把 API 地址改为 http://10.0.2.2:8765/chat/completions（仅模拟器）
-# tools/mock_mode.txt: food（默认）/ slow / notfood / error401 / error500 / badjson / timeout
+# 原始 MIT 数据（不入库；脚本默认在 tools/datasets/ 下读取）
+# https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/data/exercises.json
+# https://raw.githubusercontent.com/wangmuerxiao/exercises-dataset-zh/master/data/name_zh.json
+python -X utf8 tools\build_exercise_extras.py --source-hasan tools\datasets\exercises.json --source-names tools\datasets\name_zh.json
+python -u -X utf8 tools\build_exercise_media.py
 ```
 
-`network_security_config.xml` 仅对 `10.0.2.2`、`127.0.0.1`、`localhost` 放开明文 HTTP，其他域名一律要求 HTTPS。正式使用保持默认的 DeepSeek 官方 HTTPS 地址即可。
+`build_exercise_media.py` 会从 Wikimedia Commons 下载许可清晰的 Everkinetic 线稿、CDC GIF、Commons GIF，并缓存到 `tools/media_cache/`；下载有 429 退避与 `Retry-After` 处理。原始 17 MB 数据集、缓存与日志均被 `.gitignore` 忽略。
+
+本地联调 mock：
+
+```powershell
+python tools\mock_deepseek.py
+# 模拟器设置 → 高级选项 → API 地址改为 http://10.0.2.2:8765/chat/completions
+# tools/mock_mode.txt: food（默认）/ ambiguous / ambiguous_baozi / slow / notfood / error401 / error500 / badjson / timeout
+```
+
+`network_security_config.xml` 仅允许 `10.0.2.2`、`127.0.0.1`、`localhost` 明文 HTTP；正式使用默认 DeepSeek 官方 HTTPS 地址。
 
 ## 已知说明与限制
 
-- 拍照识别必须有用户自己的 DeepSeek 密钥与网络；未配置时快门、重试会引导到设置，其余功能全部离线可用。
-- 动作动画为统一风格的原创简化示意图（不是真人视频或逐帧解剖图）；这是对“找不到合适开源动画时用统一风格简化动画/示意图补位”的明确落地，来源与 CC BY 4.0 许可已在应用内与本文档标注。
-- 热量、饮食建议与肌肉能力数值均为基于照片或训练记录的简化估算 / 推算，用于自我记录与趋势反馈，不构成医疗、营养诊断或运动处方。
-- 计时提醒在模拟器 Android 15 上验证了前台服务、精确闹钟、锁屏继续计时、系统通知、三声提示音与 ALARM 用途震动；部分厂商 ROM 的省电策略可能更激进，如遇个别机型后台被清理，可在系统设置中允许本应用后台运行 / 自启动。
-- 发布 APK 使用本地生成的测试密钥签名，该 keystore 不纳入公开仓库。`tools/build.ps1` 在缺少 keystore 时会自动生成新的测试 keystore（可用 `-KeystorePath` 指定自己的密钥）；如需上架应用商店，请使用正式发布密钥重新签名。
+- 拍照识别与追问重算需要用户自己的 DeepSeek 密钥和网络；未配置时取景、历史、动作库、计时、进步可视全部离线可用。
+- 真实 DeepSeek 官方接口按当前文档实现；本机没有真实密钥，识别 / 追问重算 / 失败路径均用本地 OpenAI/DeepSeek 兼容 mock 验证。官方如调整模型名或字段，可在“设置 → 高级选项”修改地址/模型。
+- 宏量营养、热量与肌肉能力值都是简化估算，用于个人记录与趋势观察，不构成医疗、营养诊断或运动处方建议。
+- 1,414 个动作中 215 个使用真实公开演示素材，其余使用统一原创示意动画；中文扩充动作名称来自 MIT 数据集的社区翻译，个别长名称措辞可能不够精炼，但分类、肌群、器械、说明和字段模式均已整理。
+- 动作演示素材为离线 JPEG 帧动画（非在线视频流），需要联网视频的动作播放和社交/商城/课程功能不在本应用范围内。
+- 部分厂商 ROM 的省电策略可能清理后台服务；本应用使用前台服务 + wake lock + 精确闹钟三重保障，如遇个别机型后台被清，可在系统设置允许后台运行/自启动。
+- 发布 APK 使用本地测试密钥；如需上架应用商店，请使用正式发布密钥重新签名。
+- 第三方数据与素材许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本应用未使用任何 Gym visual / exercisedb.dev 的受限媒体。

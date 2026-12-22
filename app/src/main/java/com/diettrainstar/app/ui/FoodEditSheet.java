@@ -35,6 +35,52 @@ public final class FoodEditSheet {
         return col;
     }
 
+    private static LinearLayout macroRow(Activity a, EditText proteinEt, EditText fatEt, EditText carbsEt) {
+        LinearLayout row = new LinearLayout(a);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout p = field(a, "蛋白质（g）", proteinEt);
+        LinearLayout f = field(a, "脂肪（g）", fatEt);
+        LinearLayout c = field(a, "碳水（g）", carbsEt);
+        LinearLayout.LayoutParams pLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        LinearLayout.LayoutParams fLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        fLp.leftMargin = Ui.dpi(a, 8);
+        LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        cLp.leftMargin = Ui.dpi(a, 8);
+        row.addView(p, pLp);
+        row.addView(f, fLp);
+        row.addView(c, cLp);
+        return row;
+    }
+
+    /** 留空时按热量做中性比例兜底；非法返回 null。 */
+    private static Integer[] parseMacros(TextView error, EditText pEt, EditText fEt, EditText cEt, int kcal) {
+        int[] fallback = DeepSeekClient.macrosForKcal(Math.max(0, kcal));
+        int[] vals = new int[3];
+        EditText[] ets = {pEt, fEt, cEt};
+        int[] maxes = {800, 800, 1500};
+        String[] names = {"蛋白质", "脂肪", "碳水"};
+        for (int i = 0; i < 3; i++) {
+            String s = ets[i].getText().toString().trim();
+            if (s.isEmpty()) {
+                vals[i] = fallback[i];
+                continue;
+            }
+            try {
+                vals[i] = Integer.parseInt(s);
+            } catch (Exception e) {
+                showError(error, names[i] + "请填写 0–" + maxes[i] + " 的整数（克），或留空自动估算。");
+                ets[i].requestFocus();
+                return null;
+            }
+            if (vals[i] < 0 || vals[i] > maxes[i]) {
+                showError(error, names[i] + "请填写 0–" + maxes[i] + " 的整数（克）。");
+                ets[i].requestFocus();
+                return null;
+            }
+        }
+        return new Integer[]{vals[0], vals[1], vals[2]};
+    }
+
     public static Dialog showEdit(Activity a, FoodRecord record, final Runnable onSaved) {
         final Store store = Store.get();
         LinearLayout root = Ui.column(a);
@@ -65,10 +111,19 @@ public final class FoodEditSheet {
         kcalEt.setText(String.valueOf(record.kcal));
         kcalEt.setTextSize(20f);
         kcalEt.setTypeface(Ui.tf(Ui.STYLE_MEDIUM));
+        final EditText proteinEt = Ui.edit(a, "留空自动估算", InputType.TYPE_CLASS_NUMBER);
+        final EditText fatEt = Ui.edit(a, "留空自动估算", InputType.TYPE_CLASS_NUMBER);
+        final EditText carbsEt = Ui.edit(a, "留空自动估算", InputType.TYPE_CLASS_NUMBER);
+        if (record.proteinG + record.fatG + record.carbsG > 0) {
+            proteinEt.setText(String.valueOf(record.proteinG));
+            fatEt.setText(String.valueOf(record.fatG));
+            carbsEt.setText(String.valueOf(record.carbsG));
+        }
 
         body.addView(field(a, "食物名称", nameEt), withTop(a, 16));
         body.addView(field(a, "分量说明", portionEt), withTop(a, 14));
         body.addView(field(a, "折中保守热量（kcal）", kcalEt), withTop(a, 14));
+        body.addView(macroRow(a, proteinEt, fatEt, carbsEt), withTop(a, 14));
 
         final TextView error = Ui.text(a, "", 12.5f, Ui.DANGER, Ui.STYLE_MEDIUM);
         error.setVisibility(View.GONE);
@@ -95,6 +150,8 @@ public final class FoodEditSheet {
                 if (name.isEmpty()) { showError(error, "请填写食物名称。"); nameEt.requestFocus(); return; }
                 if (kcal < 0 || kcal > 10000) { showError(error, "热量请填写 0–10000 之间的整数。"); kcalEt.requestFocus(); return; }
                 if (portion.isEmpty()) portion = "分量未说明";
+                Integer[] macros = parseMacros(error, proteinEt, fatEt, carbsEt, kcal);
+                if (macros == null) return;
                 int[] range = DeepSeekClient.rangeForManualKcal(kcal);
                 FoodRecord updated = record;
                 updated.summary = name;
@@ -103,12 +160,18 @@ public final class FoodEditSheet {
                 updated.lowKcal = range[0];
                 updated.highKcal = range[1];
                 updated.edited = true;
+                updated.proteinG = macros[0];
+                updated.fatG = macros[1];
+                updated.carbsG = macros[2];
                 FoodItem item = new FoodItem();
                 item.name = name;
                 item.portion = portion;
                 item.lowKcal = range[0];
                 item.highKcal = range[1];
                 item.kcal = kcal;
+                item.proteinG = macros[0];
+                item.fatG = macros[1];
+                item.carbsG = macros[2];
                 updated.items = new ArrayList<>();
                 updated.items.add(item);
                 store.updateFood(updated);
@@ -143,9 +206,13 @@ public final class FoodEditSheet {
         final EditText kcalEt = Ui.edit(a, "热量（kcal）", InputType.TYPE_CLASS_NUMBER);
         kcalEt.setTextSize(20f);
         kcalEt.setTypeface(Ui.tf(Ui.STYLE_MEDIUM));
+        final EditText proteinEt = Ui.edit(a, "留空自动估算", InputType.TYPE_CLASS_NUMBER);
+        final EditText fatEt = Ui.edit(a, "留空自动估算", InputType.TYPE_CLASS_NUMBER);
+        final EditText carbsEt = Ui.edit(a, "留空自动估算", InputType.TYPE_CLASS_NUMBER);
         body.addView(field(a, "食物名称", nameEt), withTop(a, 16));
         body.addView(field(a, "分量", portionEt), withTop(a, 14));
         body.addView(field(a, "热量（kcal）", kcalEt), withTop(a, 14));
+        body.addView(macroRow(a, proteinEt, fatEt, carbsEt), withTop(a, 14));
 
         final TextView error = Ui.text(a, "", 12.5f, Ui.DANGER, Ui.STYLE_MEDIUM);
         error.setVisibility(View.GONE);
@@ -171,6 +238,8 @@ public final class FoodEditSheet {
                 if (name.isEmpty()) { showError(error, "请填写食物名称。"); nameEt.requestFocus(); return; }
                 if (kcal <= 0 || kcal > 5000) { showError(error, "热量请填写 1–5000 之间的整数。"); kcalEt.requestFocus(); return; }
                 if (portion.isEmpty()) portion = "分量未说明";
+                Integer[] macros = parseMacros(error, proteinEt, fatEt, carbsEt, kcal);
+                if (macros == null) return;
                 int[] range = DeepSeekClient.rangeForManualKcal(kcal);
                 FoodItem item = new FoodItem();
                 item.name = name;
@@ -178,6 +247,9 @@ public final class FoodEditSheet {
                 item.lowKcal = range[0];
                 item.highKcal = range[1];
                 item.kcal = kcal;
+                item.proteinG = macros[0];
+                item.fatG = macros[1];
+                item.carbsG = macros[2];
                 record.items.add(item);
                 if (record.summary == null || record.summary.trim().isEmpty()) record.summary = name;
                 else record.summary = record.summary + "、" + name;
@@ -186,6 +258,9 @@ public final class FoodEditSheet {
                 record.lowKcal += range[0];
                 record.highKcal += range[1];
                 record.kcal += kcal;
+                record.proteinG += macros[0];
+                record.fatG += macros[1];
+                record.carbsG += macros[2];
                 record.edited = true;
                 store.updateFood(record);
                 if (onSaved != null) onSaved.run();

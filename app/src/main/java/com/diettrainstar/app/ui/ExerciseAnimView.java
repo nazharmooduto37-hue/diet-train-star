@@ -1,15 +1,24 @@
 package com.diettrainstar.app.ui;
 
 import android.content.Context;
+import android.content.res.AssetManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.RectF;
 import android.os.SystemClock;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.View;
 
 import com.diettrainstar.app.data.Models.Exercise;
 import com.diettrainstar.app.data.Models.ExerciseStyle;
+
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 统一的原创程序化动作示意动画（CC BY 4.0，离线内置）。
@@ -28,7 +37,11 @@ public final class ExerciseAnimView extends View {
     private static final int WATER = 0xFFD7E4E8;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mediaPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Path path = new Path();
+    private final List<Bitmap> mediaFrames = new ArrayList<>();
+    private final RectF mediaDst = new RectF();
+    private String mediaId = "";
 
     private ExerciseStyle style = ExerciseStyle.CURL;
     private int variant = 0;
@@ -58,9 +71,39 @@ public final class ExerciseAnimView extends View {
         if (e == null) return;
         style = e.style;
         variant = e.variant;
+        loadMedia(e);
         startTime = SystemClock.uptimeMillis();
         phase = 0f;
         invalidate();
+    }
+
+    /** 载入 assets/exercise_media/<mediaId>/<i>.jpg 帧序列；没有素材时保持原创示意动画。 */
+    private void loadMedia(Exercise e) {
+        for (Bitmap b : mediaFrames) {
+            if (b != null && !b.isRecycled()) b.recycle();
+        }
+        mediaFrames.clear();
+        mediaId = "";
+        if (e == null || e.mediaId == null || e.mediaId.isEmpty() || e.mediaFrames <= 0) return;
+        AssetManager am = getContext().getAssets();
+        BitmapFactory.Options opts = new BitmapFactory.Options();
+        opts.inPreferredConfig = Bitmap.Config.RGB_565;
+        for (int i = 0; i < e.mediaFrames; i++) {
+            String path = "exercise_media/" + e.mediaId + "/" + i + ".jpg";
+            InputStream is = null;
+            try {
+                is = am.open(path);
+                Bitmap b = BitmapFactory.decodeStream(is, null, opts);
+                if (b != null) mediaFrames.add(b);
+            } catch (Exception ignored) {
+            } finally {
+                if (is != null) {
+                    try { is.close(); } catch (Exception ignored) { }
+                }
+            }
+        }
+        // 部分帧缺失时仍按已有帧播放；全部缺失则退回示意动画
+        if (!mediaFrames.isEmpty()) mediaId = e.mediaId;
     }
 
     /** 只在动作详情可见且所在页处于前台时启动动画，隐藏时停止以省电。 */
@@ -93,6 +136,11 @@ public final class ExerciseAnimView extends View {
     }
 
     private long cycleMs() {
+        if (!mediaFrames.isEmpty()) {
+            // 2 帧线稿约 2.2 秒一个来回；8 帧 GIF 约每帧 0.28 秒，整体同样约 2.2 秒
+            long frameMs = Math.max(260L, Math.min(1100L, 2200L / mediaFrames.size()));
+            return frameMs * mediaFrames.size();
+        }
         switch (style) {
             case RUN: case ROPE: case BIKE: case ELLIPTICAL: case SWIM: return 1250L;
             case BURPEE: return 2800L;
@@ -105,10 +153,56 @@ public final class ExerciseAnimView extends View {
         }
     }
 
+    private void drawMedia(Canvas canvas, float w, float h) {
+        mediaPaint.setStyle(Paint.Style.FILL);
+        mediaPaint.setColor(0xFFF3F6F2);
+        canvas.drawRect(0, 0, w, h, mediaPaint);
+        int n = mediaFrames.size();
+        if (n == 0) return;
+        float pos = phase * n;
+        int idx = Math.max(0, Math.min(n - 1, (int) Math.floor(pos)));
+        int next = (idx + 1) % n;
+        float frac = pos - (float) Math.floor(pos);
+        if (frac < 0f) frac = 0f;
+        if (frac > 1f) frac = 1f;
+        Bitmap first = mediaFrames.get(idx);
+        Bitmap second = mediaFrames.get(next);
+        // 居中、等比适配，保留完整动作线条；顶部留出徽标空间，避免线稿被覆盖
+        float density = getResources().getDisplayMetrics().density;
+        float padTop = 26f * density;
+        float padBottom = 4f * density;
+        int bw = first.getWidth(), bh = first.getHeight();
+        float scale = Math.min(w / (float) bw, Math.max(1f, h - padTop - padBottom) / (float) bh);
+        float dw = bw * scale, dh = bh * scale;
+        float top = padTop + Math.max(0f, (h - padTop - padBottom - dh) / 2f);
+        mediaDst.set((w - dw) / 2f, top, (w + dw) / 2f, top + dh);
+        mediaPaint.setColor(0xFFFFFFFF);
+        mediaPaint.setAlpha(255);
+        canvas.drawRect(mediaDst, mediaPaint);
+        // 两帧线稿采用干净利落的起/止姿态切换，避免两幅完全不同姿态半透明重叠产生“鬼影”；
+        // 多帧 GIF（>=3 帧）才做交叉淡入淡出。
+        if (n <= 2) {
+            mediaPaint.setAlpha(255);
+            canvas.drawBitmap(first, null, mediaDst, mediaPaint);
+        } else {
+            mediaPaint.setAlpha(Math.max(0, Math.min(255, Math.round((1f - frac) * 255f))));
+            canvas.drawBitmap(first, null, mediaDst, mediaPaint);
+            if (second != first && frac > 0.001f) {
+                mediaPaint.setAlpha(Math.max(0, Math.min(255, Math.round(frac * 255f))));
+                canvas.drawBitmap(second, null, mediaDst, mediaPaint);
+            }
+        }
+        mediaPaint.setAlpha(255);
+    }
+
     @Override protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         float w = getWidth(), h = getHeight();
         if (w <= 0 || h <= 0) return;
+        if (!mediaFrames.isEmpty()) {
+            drawMedia(canvas, w, h);
+            return;
+        }
         float scale = Math.min(w / 320f, h / 220f);
         float ox = (w - 320f * scale) / 2f;
         float oy = (h - 220f * scale) / 2f;

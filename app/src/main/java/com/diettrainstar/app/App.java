@@ -4,6 +4,7 @@ import android.app.Application;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 
+import com.diettrainstar.app.data.ExerciseCatalog;
 import com.diettrainstar.app.data.Store;
 import com.diettrainstar.app.ui.Ui;
 
@@ -14,6 +15,7 @@ public class App extends Application {
         super.onCreate();
         Ui.init(this);
         Store.init(this);
+        ExerciseCatalog.loadExtras(this);
         NotificationManager nm = getSystemService(NotificationManager.class);
         if (nm != null) {
             NotificationChannel ch = new NotificationChannel(CHANNEL_TIMER,

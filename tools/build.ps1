@@ -19,7 +19,7 @@ $classes = Join-Path $build 'classes'
 $dexDir = Join-Path $build 'dex'
 $baseApk = Join-Path $build 'base-unaligned.apk'
 $alignedApk = Join-Path $build 'aligned.apk'
-$outApk = Join-Path $dist 'DietTrainStar-v1.0.0.apk'
+$outApk = Join-Path $dist 'DietTrainStar-v1.1.0.apk'
 
 $androidJar = Join-Path $sdk 'platforms\android-35\android.jar'
 $aapt2 = Join-Path $sdk 'build-tools\35.0.0\aapt2.exe'
@@ -38,7 +38,7 @@ Write-Host '[1/7] aapt2 compile resources'
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 compile failed' }
 
 Write-Host '[2/7] aapt2 link manifest'
-& $aapt2 link -o $baseApk -I $androidJar --manifest (Join-Path $src 'AndroidManifest.xml') -R $resZip --java $gen --auto-add-overlay --min-sdk-version 26 --target-sdk-version 35 --version-code 1 --version-name '1.0.0'
+& $aapt2 link -o $baseApk -I $androidJar --manifest (Join-Path $src 'AndroidManifest.xml') -R $resZip --java $gen --auto-add-overlay --min-sdk-version 26 --target-sdk-version 35 --version-code 2 --version-name '1.1.0'
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }
 
 Write-Host '[3/7] javac'
@@ -67,8 +67,16 @@ Push-Location $build
 if ($LASTEXITCODE -ne 0) { Pop-Location; throw 'd8 failed' }
 Pop-Location
 
-Write-Host '[6/7] add dex + zipalign'
+Write-Host '[6/7] add dex + assets + zipalign'
 Copy-Item $baseApk (Join-Path $build 'unsigned.apk') -Force
+# aapt2 -A flattens subdirectories with backslashes on Windows, which AssetManager cannot open.
+# Add all offline assets through jar using canonical assets/... forward-slash paths instead.
+$assetStage = Join-Path $build 'asset_stage'
+$assetOut = Join-Path $assetStage 'assets'
+New-Item -ItemType Directory -Force -Path $assetOut | Out-Null
+Copy-Item (Join-Path $src 'assets\*') $assetOut -Recurse -Force
+& $jar uf (Join-Path $build 'unsigned.apk') -C $assetStage assets
+if ($LASTEXITCODE -ne 0) { throw 'add assets failed' }
 & $jar uf (Join-Path $build 'unsigned.apk') -C $dexDir classes.dex
 if ($LASTEXITCODE -ne 0) { throw 'add dex failed' }
 & $zipalign -f -p 4 (Join-Path $build 'unsigned.apk') $alignedApk

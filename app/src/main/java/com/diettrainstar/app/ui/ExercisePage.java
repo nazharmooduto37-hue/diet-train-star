@@ -63,11 +63,15 @@ public final class ExercisePage extends FrameLayout {
     private String selectedEquipment = "全部器械";
     private int savedLibraryScroll = 0;
     private static final String[] CATEGORY_OPTIONS = {"全部", "手臂", "腿部", "胸", "背", "肩", "核心", "全身", "有氧", "爆发力", "拉伸"};
-    private static final String[] EQUIPMENT_OPTIONS = {"全部器械", "自重", "哑铃", "杠铃", "壶铃", "器械", "绳索", "其他"};
+    private static final String[] EQUIPMENT_OPTIONS = {"全部器械", "自重", "哑铃", "杠铃", "壶铃", "器械", "绳索", "弹力带", "其他"};
+    private static final int LIBRARY_PAGE_SIZE = 60;
+    private int libraryShown = LIBRARY_PAGE_SIZE;
 
     // 详情
     private Exercise current;
     private ExerciseAnimView animView;
+    private TextView animBadgeText;
+    private TextView headerMediaPill;
     private ScrollView detailScroll;
     private LinearLayout infoBox;
     private FrameLayout recordHolder;
@@ -97,6 +101,8 @@ public final class ExercisePage extends FrameLayout {
         int bestSetReps;
         int longestSec;
         double totalLoadSec;
+        double sumWeight;
+        double maxSetWeight;
     }
 
     public ExercisePage(MainActivity host) {
@@ -287,6 +293,7 @@ public final class ExercisePage extends FrameLayout {
         boolean barbell = eq.contains("杠铃") || eq.contains("T杠") || eq.contains("曲杆");
         boolean kettle = eq.contains("壶铃");
         boolean cable = eq.contains("绳索") || eq.contains("龙门架") || eq.contains("滑轮");
+        boolean band = eq.contains("弹力带");
         boolean machine = eq.contains("机") || eq.contains("倒蹬") || eq.contains("哈克");
         switch (filter) {
             case "自重": return self;
@@ -294,8 +301,9 @@ public final class ExercisePage extends FrameLayout {
             case "杠铃": return barbell;
             case "壶铃": return kettle;
             case "器械": return machine || cable;
-            case "绳索": return cable;
-            case "其他": return !(self || dumbbell || barbell || kettle || cable || machine);
+            case "绳索": return cable && !band;
+            case "弹力带": return band;
+            case "其他": return !(self || dumbbell || barbell || kettle || cable || machine || band);
             default: return true;
         }
     }
@@ -318,6 +326,7 @@ public final class ExercisePage extends FrameLayout {
 
     private void rebuildLibraryList(boolean scrollTop) {
         List<Exercise> list = filterExercises();
+        if (scrollTop) libraryShown = LIBRARY_PAGE_SIZE;
         boolean filtered = !query.isEmpty() || !"全部".equals(selectedCategory) || !"全部器械".equals(selectedEquipment);
         resultCountText.setText(filtered ? "筛选结果 · " + list.size() + " 个动作" : "全部动作 · " + list.size() + " 个");
         listBox.removeAllViews();
@@ -359,7 +368,9 @@ public final class ExercisePage extends FrameLayout {
                 counts.put(key, (counts.containsKey(key) ? counts.get(key) : 0) + 1);
             }
             String lastKey = "";
-            for (final Exercise ex : list) {
+            int limit = Math.min(list.size(), libraryShown);
+            for (int index = 0; index < limit; index++) {
+                final Exercise ex = list.get(index);
                 String key = ex.category + " · " + ex.subGroup;
                 if (!key.equals(lastKey)) {
                     lastKey = key;
@@ -379,6 +390,21 @@ public final class ExercisePage extends FrameLayout {
                     listBox.addView(sec, slp);
                 }
                 listBox.addView(buildExerciseRow(ex));
+            }
+            if (limit < list.size()) {
+                final int remain = list.size() - limit;
+                TextView more = Ui.smallButton(host, "显示更多动作 · 还有 " + remain + " 个", false);
+                more.setContentDescription("加载更多动作");
+                LinearLayout.LayoutParams mlp = Ui.matchWidth();
+                mlp.topMargin = Ui.dpi(host, 10);
+                mlp.bottomMargin = Ui.dpi(host, 6);
+                more.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        libraryShown += LIBRARY_PAGE_SIZE;
+                        rebuildLibraryList(false);
+                    }
+                });
+                listBox.addView(more, mlp);
             }
         }
         if (scrollTop) libraryScroll.post(new Runnable() { @Override public void run() { libraryScroll.scrollTo(0, 0); } });
@@ -463,7 +489,8 @@ public final class ExercisePage extends FrameLayout {
         header.addView(backText, btlp);
         View sp = new View(host);
         header.addView(sp, Ui.lp(0, 1, 1f));
-        header.addView(Ui.pill(host, "离线动画 · CC BY 4.0", Ui.SURFACE_SOFT, Ui.MUTED));
+        headerMediaPill = Ui.pill(host, "离线演示 · 开源素材", Ui.SURFACE_SOFT, Ui.MUTED);
+        header.addView(headerMediaPill);
         back.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { showLibrary(true); } });
         backText.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { showLibrary(true); } });
         root.addView(header);
@@ -489,7 +516,8 @@ public final class ExercisePage extends FrameLayout {
         IconView badgeIcon = new IconView(host, IconView.INFO);
         badgeIcon.setColor(Ui.MUTED);
         badge.addView(badgeIcon, Ui.lp(Ui.dpi(host, 13), Ui.dpi(host, 13)));
-        badge.addView(Ui.text(host, " 循环动画 · 原创示意", 11.5f, Ui.MUTED, Ui.STYLE_MEDIUM));
+        animBadgeText = Ui.text(host, " 循环动画 · 原创示意", 11.5f, Ui.MUTED, Ui.STYLE_MEDIUM);
+        badge.addView(animBadgeText);
         FrameLayout.LayoutParams badgeLp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         badgeLp.leftMargin = Ui.dpi(host, 12);
         badgeLp.topMargin = Ui.dpi(host, 12);
@@ -520,6 +548,16 @@ public final class ExercisePage extends FrameLayout {
         current = ex;
         binding = true;
         animView.setExercise(ex);
+        if (ex.hasMedia()) {
+            String license = licenseLabel(ex.mediaLicense);
+            headerMediaPill.setText("开源演示 · " + license);
+            animBadgeText.setText(" 循环演示 · " + license);
+            animView.setContentDescription("动作循环演示：" + ex.name);
+        } else {
+            headerMediaPill.setText("离线动画 · CC BY 4.0");
+            animBadgeText.setText(" 循环动画 · 原创示意");
+            animView.setContentDescription("动作循环示意动画");
+        }
         infoBox.removeAllViews();
 
         LinearLayout titleRow = Ui.row(host);
@@ -531,6 +569,14 @@ public final class ExercisePage extends FrameLayout {
         infoBox.addView(infoLine("目标肌群", ex.targetMuscles), topLp(12));
         infoBox.addView(infoLine("所需器械", ex.equipment), topLp(7));
         infoBox.addView(infoLine("动作要点", ex.tips), topLp(7));
+        if (ex.hasMedia()) {
+            infoBox.addView(infoLine("演示素材", ex.mediaCredit), topLp(7));
+            if (ex.mediaSourceUrl != null && !ex.mediaSourceUrl.isEmpty()) {
+                infoBox.addView(infoLine("素材来源", ex.mediaSourceUrl), topLp(7));
+            }
+        } else {
+            infoBox.addView(infoLine("演示动画", "本项目原创程序化示意动画 · CC BY 4.0"), topLp(7));
+        }
 
         // 记录区
         recordHolder.removeAllViews();
@@ -559,15 +605,17 @@ public final class ExercisePage extends FrameLayout {
         boolean twoFields = fieldTotal > 1;
         int firstIndex = 0;
 
+        final boolean forceKg = mode == FieldMode.FORCE_KG;
         if (mode.usesWeight()) {
             weightEt = Ui.numberEdit(host, "0");
             weightEt.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
             weightEt.setTextSize(18f);
-            double w = last != null && last.weightKg > 0 ? last.weightKg : 20.0;
+            double w = last != null && last.weightKg > 0 ? last.weightKg : (forceKg ? 30.0 : 20.0);
             weightEt.setText(fmtWeightPlain(w));
-            final double step = 2.5;
-            final View f = stepperField("重量（kg）", weightEt, step, 0, 500, true,
-                    "减少重量", "增加重量", new Runnable() { @Override public void run() { updateSaveLabel(); } });
+            final double step = forceKg ? 1.0 : 2.5;
+            final View f = stepperField(forceKg ? "握力（kg 力度）" : "重量（kg）", weightEt, step, 0, forceKg ? 300 : 500, true,
+                    forceKg ? "减少握力" : "减少重量", forceKg ? "增加握力" : "增加重量",
+                    new Runnable() { @Override public void run() { updateSaveLabel(); } });
             LinearLayout.LayoutParams flp = Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             if (firstIndex++ > 0) flp.leftMargin = Ui.dpi(host, 10);
             fieldsRow.addView(f, flp);
@@ -620,7 +668,10 @@ public final class ExercisePage extends FrameLayout {
             @Override public void onClick(View v) { saveSet(); }
         });
 
-        TextView hint = Ui.text(host, "保存后自动汇总本次容量、历史最佳与近期趋势；可连续记录多组。", 11.5f, Ui.MUTED_LIGHT, Ui.STYLE_REGULAR);
+        TextView hint = Ui.text(host, forceKg
+                        ? "握力器记录的是 kg 力度，不是次数：填写本次最大握力，可连续记录多组。"
+                        : "保存后自动汇总本次容量、历史最佳与近期趋势；可连续记录多组。",
+                11.5f, Ui.MUTED_LIGHT, Ui.STYLE_REGULAR);
         LinearLayout.LayoutParams hlp = Ui.matchWidth();
         hlp.topMargin = Ui.dpi(host, 9);
         recordCard.addView(hint, hlp);
@@ -751,6 +802,8 @@ public final class ExercisePage extends FrameLayout {
             text = r.isEmpty() ? "保存这一组" : "保存这一组 · " + r + " 次";
         } else if (mode == FieldMode.DURATION) {
             text = d.isEmpty() ? "保存这一组" : "保存这一组 · " + d + " " + current.durationUnit;
+        } else if (mode == FieldMode.FORCE_KG) {
+            text = w.isEmpty() ? "保存这一组" : "保存这一组 · " + w + " kg 握力";
         } else {
             text = (w.isEmpty() || d.isEmpty()) ? "保存这一组" : "保存这一组 · " + w + " kg × " + d + " " + current.durationUnit;
         }
@@ -766,8 +819,13 @@ public final class ExercisePage extends FrameLayout {
         int durationSec = 0;
         if (mode.usesWeight()) {
             Double w = parseDouble(weightEt);
-            if (w == null || w <= 0) { showError("请输入大于 0 的重量（kg）。"); weightEt.requestFocus(); return; }
-            if (w > 500) { showError("重量请填写 0–500 kg 之间。"); weightEt.requestFocus(); return; }
+            if (mode == FieldMode.FORCE_KG) {
+                if (w == null || w <= 0) { showError("请输入大于 0 的握力（kg）。"); weightEt.requestFocus(); return; }
+                if (w > 300) { showError("握力请填写 0–300 kg 之间。"); weightEt.requestFocus(); return; }
+            } else {
+                if (w == null || w <= 0) { showError("请输入大于 0 的重量（kg）。"); weightEt.requestFocus(); return; }
+                if (w > 500) { showError("重量请填写 0–500 kg 之间。"); weightEt.requestFocus(); return; }
+            }
             weight = w;
         }
         if (mode.usesReps()) {
@@ -844,7 +902,9 @@ public final class ExercisePage extends FrameLayout {
             st.totalReps += s.reps;
             st.totalDurationSec += s.durationSec;
             st.totalLoadSec += s.weightKg * s.durationSec;
+            st.sumWeight += s.weightKg;
             if (s.weightKg > st.maxWeight) { st.maxWeight = s.weightKg; st.maxWeightReps = s.reps; }
+            if (s.weightKg > st.maxSetWeight) st.maxSetWeight = s.weightKg;
             if (s.volume() > st.bestSetVolume) st.bestSetVolume = s.volume();
             if (s.reps > st.bestSetReps) st.bestSetReps = s.reps;
             if (s.durationSec > st.longestSec) st.longestSec = s.durationSec;
@@ -857,6 +917,7 @@ public final class ExercisePage extends FrameLayout {
             case WEIGHT_REPS: return (float) st.totalVolume;
             case REPS: return (float) st.totalReps;
             case DURATION: return (float) st.totalDurationSec;
+            case FORCE_KG: return (float) st.maxSetWeight;
             default: return (float) st.totalDurationSec;
         }
     }
@@ -866,6 +927,7 @@ public final class ExercisePage extends FrameLayout {
             case WEIGHT_REPS: return "训练容量";
             case REPS: return "总次数";
             case DURATION: return "总时长";
+            case FORCE_KG: return "最大握力";
             default: return "总时长";
         }
     }
@@ -922,6 +984,8 @@ public final class ExercisePage extends FrameLayout {
                 bigNum = String.valueOf(cur.totalReps); bigUnit = " 次"; bigLabel = "本次训练总次数"; break;
             case DURATION:
                 bigNum = fmtDuration(cur.totalDurationSec); bigUnit = ""; bigLabel = "本次训练总时长"; break;
+            case FORCE_KG:
+                bigNum = fmtWeight(cur.maxSetWeight); bigUnit = " kg"; bigLabel = "本次最大握力（kg 力度，不是次数）"; break;
             default:
                 bigNum = fmtDuration(cur.totalDurationSec); bigUnit = ""; bigLabel = "本次训练总时长"; break;
         }
@@ -956,6 +1020,10 @@ public final class ExercisePage extends FrameLayout {
         } else if (mode == FieldMode.DURATION) {
             cells = new String[][]{{"组数", String.valueOf(cur.count)}, {"最长组", fmtDuration(cur.longestSec)},
                     {"平均每组", fmtDuration((int) Math.round(cur.totalDurationSec / (double) cur.count))}};
+        } else if (mode == FieldMode.FORCE_KG) {
+            cells = new String[][]{{"组数", String.valueOf(cur.count)},
+                    {"平均每组", fmtWeight(cur.sumWeight / (double) Math.max(1, cur.count)) + " kg"},
+                    {"最佳单组", fmtWeight(cur.maxSetWeight) + " kg"}};
         } else {
             cells = new String[][]{{"组数", String.valueOf(cur.count)}, {"最长组", fmtDuration(cur.longestSec)},
                     {"累计负重时长", fmtInt(cur.totalLoadSec) + " kg·秒"}};
@@ -1002,6 +1070,13 @@ public final class ExercisePage extends FrameLayout {
             int bestSessionDur = 0;
             for (SessionStat s : sessions) bestSessionDur = Math.max(bestSessionDur, s.totalDurationSec);
             card.addView(bestRow("最佳场次总时长", fmtDuration(bestSessionDur)));
+        } else if (mode == FieldMode.FORCE_KG) {
+            double bestForce = 0;
+            for (SessionStat s : sessions) bestForce = Math.max(bestForce, s.maxSetWeight);
+            card.addView(bestRow("最大握力", fmtWeight(bestForce) + " kg"));
+            double bestSessionForce = 0;
+            for (SessionStat s : sessions) bestSessionForce = Math.max(bestSessionForce, s.maxSetWeight);
+            card.addView(bestRow("最佳场次最大握力", fmtWeight(bestSessionForce) + " kg"));
         } else {
             card.addView(bestRow("单组最长时间", fmtDuration(bestDur)));
             int bestSessionDur = 0;
@@ -1085,6 +1160,9 @@ public final class ExercisePage extends FrameLayout {
                 if (ex.durationUnit.equals("分钟")) mainText = Math.max(1, Math.round(s.durationSec / 60f)) + " 分钟";
                 else mainText = s.durationSec + " 秒";
                 subText = Dates.friendly(Dates.parse(Dates.dateOf(s.timestamp))) + " " + Dates.timeHM(s.timestamp);
+            } else if (mode == FieldMode.FORCE_KG) {
+                mainText = fmtWeight(s.weightKg) + " kg 握力";
+                subText = Dates.friendly(Dates.parse(Dates.dateOf(s.timestamp))) + " " + Dates.timeHM(s.timestamp) + " · kg 力度";
             } else {
                 mainText = fmtWeight(s.weightKg) + " kg × " + s.durationSec + " 秒";
                 subText = Dates.friendly(Dates.parse(Dates.dateOf(s.timestamp))) + " " + Dates.timeHM(s.timestamp) + " · 负重时长 " + fmtInt(s.weightKg * s.durationSec) + " kg·秒";
@@ -1127,6 +1205,13 @@ public final class ExercisePage extends FrameLayout {
     }
 
     // ================================================================== 工具
+
+    private static String licenseLabel(String license) {
+        if (license == null || license.trim().isEmpty()) return "开源素材";
+        String l = license.trim();
+        if (l.toLowerCase(Locale.US).contains("public domain")) return "公共领域";
+        return l;
+    }
 
     private void hideKeyboard(View v) {
         if (v == null) return;

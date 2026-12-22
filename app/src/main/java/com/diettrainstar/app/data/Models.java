@@ -12,11 +12,12 @@ public final class Models {
     private Models() {}
 
     public enum FieldMode {
-        WEIGHT_REPS, REPS, DURATION, WEIGHT_DURATION;
+        WEIGHT_REPS, REPS, DURATION, WEIGHT_DURATION, FORCE_KG;
 
-        public boolean usesWeight() { return this == WEIGHT_REPS || this == WEIGHT_DURATION; }
+        public boolean usesWeight() { return this == WEIGHT_REPS || this == WEIGHT_DURATION || this == FORCE_KG; }
         public boolean usesReps() { return this == WEIGHT_REPS || this == REPS; }
         public boolean usesDuration() { return this == DURATION || this == WEIGHT_DURATION; }
+        public boolean isForceKg() { return this == FORCE_KG; }
     }
 
     public enum ExerciseStyle {
@@ -82,6 +83,10 @@ public final class Models {
         public int lowKcal;
         public int highKcal;
         public int kcal;
+        /** 蛋白质 / 脂肪 / 碳水（克，AI 粗略估算；旧记录默认为 0）。 */
+        public int proteinG;
+        public int fatG;
+        public int carbsG;
 
         public JSONObject toJson() throws JSONException {
             JSONObject o = new JSONObject();
@@ -90,6 +95,9 @@ public final class Models {
             o.put("lowKcal", lowKcal);
             o.put("highKcal", highKcal);
             o.put("kcal", kcal);
+            o.put("proteinG", proteinG);
+            o.put("fatG", fatG);
+            o.put("carbsG", carbsG);
             return o;
         }
 
@@ -100,6 +108,9 @@ public final class Models {
             f.lowKcal = o.optInt("lowKcal", 0);
             f.highKcal = o.optInt("highKcal", 0);
             f.kcal = o.optInt("kcal", 0);
+            f.proteinG = o.optInt("proteinG", 0);
+            f.fatG = o.optInt("fatG", 0);
+            f.carbsG = o.optInt("carbsG", 0);
             return f;
         }
     }
@@ -117,7 +128,16 @@ public final class Models {
         public String note = "";
         public String confidence = "";
         public boolean edited = false;
+        public int proteinG;
+        public int fatG;
+        public int carbsG;
         public List<FoodItem> items = new ArrayList<>();
+
+        /** 以下字段仅在识别 / 澄清阶段使用，不持久化。 */
+        public transient boolean needsClarify = false;
+        public transient String clarifyQuestion = "";
+        public transient List<String> clarifyOptions = new ArrayList<>();
+        public transient String rawJson = "";
 
         public JSONObject toJson() throws JSONException {
             JSONObject o = new JSONObject();
@@ -133,6 +153,9 @@ public final class Models {
             o.put("note", note);
             o.put("confidence", confidence);
             o.put("edited", edited);
+            o.put("proteinG", proteinG);
+            o.put("fatG", fatG);
+            o.put("carbsG", carbsG);
             JSONArray arr = new JSONArray();
             for (FoodItem f : items) arr.put(f.toJson());
             o.put("items", arr);
@@ -153,6 +176,9 @@ public final class Models {
             r.note = o.optString("note", "");
             r.confidence = o.optString("confidence", "");
             r.edited = o.optBoolean("edited", false);
+            r.proteinG = o.optInt("proteinG", 0);
+            r.fatG = o.optInt("fatG", 0);
+            r.carbsG = o.optInt("carbsG", 0);
             JSONArray arr = o.optJSONArray("items");
             if (arr != null) {
                 for (int i = 0; i < arr.length(); i++) {
@@ -244,6 +270,16 @@ public final class Models {
         public final int durationStep;
         public final String primaryRegion;
         public final String[] secondaryRegions;
+        /** 可选的离线演示素材（assets/exercise_media/<mediaId>/0.jpg …）。 */
+        public String mediaId = "";
+        public int mediaFrames = 0;
+        public String mediaCredit = "";
+        public String mediaLicense = "";
+        public String mediaLicenseUrl = "";
+        public String mediaSourceUrl = "";
+        public boolean builtIn = true;
+
+        public boolean hasMedia() { return mediaId != null && !mediaId.isEmpty() && mediaFrames > 0; }
 
         public Exercise(String id, String name, String category, String subGroup, String targetMuscles,
                         String equipment, String tips, FieldMode fieldMode, ExerciseStyle style,
@@ -264,6 +300,45 @@ public final class Models {
             this.durationStep = durationStep <= 0 ? 1 : durationStep;
             this.primaryRegion = primaryRegion;
             this.secondaryRegions = secondaryRegions == null ? new String[0] : secondaryRegions;
+        }
+    }
+
+    /** 进步可视的大肌群分类（每个具体肌肉只归入一个大类，用于折线图分类展示）。 */
+    public static final class MuscleGroup {
+        public final String id;
+        public final String name;
+        public final String hint;
+        public final String[] regions;
+
+        MuscleGroup(String id, String name, String hint, String... regions) {
+            this.id = id;
+            this.name = name;
+            this.hint = hint;
+            this.regions = regions;
+        }
+    }
+
+    public static final class MuscleGroups {
+        private MuscleGroups() {}
+        public static final MuscleGroup ARMS = new MuscleGroup("arms", "手臂", "肱二头肌 · 肱三头肌 · 前臂",
+                Regions.BICEPS, Regions.TRICEPS, Regions.FOREARMS);
+        public static final MuscleGroup SHOULDERS = new MuscleGroup("shoulders", "肩颈", "三角肌 · 斜方肌",
+                Regions.SHOULDERS, Regions.TRAPS);
+        public static final MuscleGroup CHEST = new MuscleGroup("chest", "胸部", "胸大肌 · 胸小肌",
+                Regions.CHEST);
+        public static final MuscleGroup BACK = new MuscleGroup("back", "背部", "背阔肌 · 下背",
+                Regions.LATS, Regions.LOWER_BACK);
+        public static final MuscleGroup TORSO = new MuscleGroup("torso", "躯干", "腹部核心",
+                Regions.ABS);
+        public static final MuscleGroup GLUTES = new MuscleGroup("glutes", "臀部", "臀大肌 · 髋部",
+                Regions.GLUTES);
+        public static final MuscleGroup LEGS = new MuscleGroup("legs", "腿部", "股四头肌 · 腘绳肌 · 小腿",
+                Regions.QUADS, Regions.HAMSTRINGS, Regions.CALVES);
+        public static final MuscleGroup[] ALL = {ARMS, SHOULDERS, CHEST, BACK, TORSO, GLUTES, LEGS};
+
+        public static MuscleGroup byId(String id) {
+            for (MuscleGroup g : ALL) if (g.id.equals(id)) return g;
+            return ARMS;
         }
     }
 }

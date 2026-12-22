@@ -6,9 +6,12 @@ import com.diettrainstar.app.data.Models.ExerciseSet;
 import com.diettrainstar.app.data.Models.Regions;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 /**
  * 把所有训练组自动换算为各肌肉区域的耐力 / 肌肉力 / 爆发力（0–100）。
@@ -131,6 +134,15 @@ public final class ProgressCalculator {
                 r.explosive = ex.explosive ? r.endurance * 0.9 : clamp(sec / 300.0, 0.03, 0.45) * wf;
                 break;
             }
+            case FORCE_KG: {
+                // 握力器：记录 kg 力度；kg 越高代表力量与爆发力贡献越大
+                double kg = s.weightKg;
+                if (kg <= 0) return r;
+                r.endurance = clamp(kg / 60.0, 0.10, 2.0) * 0.85;
+                r.strength = clamp(kg / 70.0, 0.12, 2.4);
+                r.explosive = clamp((kg - 20.0) / 90.0, 0.04, 1.3) * 0.8;
+                break;
+            }
         }
         return r;
     }
@@ -145,18 +157,78 @@ public final class ProgressCalculator {
         target.add(r, factor);
     }
 
+    private static void accumulateSet(Map<String, AbilityRaw> map, ExerciseSet s) {
+        Exercise ex = ExerciseCatalog.byId(s.exerciseId);
+        if (ex == null) return;
+        AbilityRaw raw = rawForSet(ex, s);
+        accumulate(map, ex.primaryRegion, raw, 1.0);
+        for (String sec : ex.secondaryRegions) {
+            if (sec != null && !sec.equals(ex.primaryRegion)) accumulate(map, sec, raw, 0.45);
+        }
+    }
+
     private static Map<String, AbilityRaw> computeRaw(List<ExerciseSet> sets) {
         Map<String, AbilityRaw> map = new HashMap<>();
         for (ExerciseSet s : sets) {
-            Exercise ex = ExerciseCatalog.byId(s.exerciseId);
-            if (ex == null) continue;
-            AbilityRaw raw = rawForSet(ex, s);
-            accumulate(map, ex.primaryRegion, raw, 1.0);
-            for (String sec : ex.secondaryRegions) {
-                if (sec != null && !sec.equals(ex.primaryRegion)) accumulate(map, sec, raw, 0.45);
-            }
+            accumulateSet(map, s);
         }
         return map;
+    }
+
+    /** 某一天结束时，各肌肉区域的累计能力水平快照（用于折线图）。 */
+    public static final class DayLevels {
+        public String date = "";
+        public int totalSets;
+        public final Map<String, int[]> levels = new HashMap<>();
+        public final Map<String, Boolean> hasData = new HashMap<>();
+    }
+
+    public static final class History {
+        public final List<DayLevels> days = new ArrayList<>();
+    }
+
+    /**
+     * 按训练发生的日期回放全部训练组，得到各肌肉区域（耐力 / 肌肉力 / 爆发力）
+     * 随日期变化的累计水平序列。只输出有训练发生的日期；无数据时 days 为空。
+     */
+    public static History computeHistory(List<ExerciseSet> sets) {
+        History history = new History();
+        if (sets == null || sets.isEmpty()) return history;
+        List<ExerciseSet> sorted = new ArrayList<>(sets);
+        Collections.sort(sorted, new Comparator<ExerciseSet>() {
+            @Override public int compare(ExerciseSet a, ExerciseSet b) {
+                return Long.compare(a.timestamp, b.timestamp);
+            }
+        });
+        Map<String, List<ExerciseSet>> byDate = new TreeMap<>();
+        for (ExerciseSet s : sorted) {
+            String key = Dates.dateOf(s.timestamp);
+            List<ExerciseSet> list = byDate.get(key);
+            if (list == null) {
+                list = new ArrayList<>();
+                byDate.put(key, list);
+            }
+            list.add(s);
+        }
+        Map<String, AbilityRaw> cumulative = new HashMap<>();
+        int total = 0;
+        for (Map.Entry<String, List<ExerciseSet>> entry : byDate.entrySet()) {
+            for (ExerciseSet s : entry.getValue()) {
+                accumulateSet(cumulative, s);
+                total++;
+            }
+            DayLevels day = new DayLevels();
+            day.date = entry.getKey();
+            day.totalSets = total;
+            for (String id : Regions.ALL) {
+                AbilityRaw a = cumulative.get(id);
+                if (a == null) a = new AbilityRaw();
+                day.levels.put(id, new int[]{level(a.endurance), level(a.strength), level(a.explosive)});
+                day.hasData.put(id, a.endurance > 0.0001 || a.strength > 0.0001 || a.explosive > 0.0001);
+            }
+            history.days.add(day);
+        }
+        return history;
     }
 
     public static Snapshot compute(List<ExerciseSet> sets, long nowMs) {

@@ -132,8 +132,13 @@ public final class HistorySheet {
                 back.setVisibility(View.VISIBLE);
                 body.removeAllViews();
                 List<FoodRecord> records = store.foodsOn(key);
-                int total = 0;
-                for (FoodRecord r : records) total += r.kcal;
+                int total = 0, protein = 0, fat = 0, carbs = 0;
+                for (FoodRecord r : records) {
+                    total += r.kcal;
+                    protein += Math.max(0, r.proteinG);
+                    fat += Math.max(0, r.fatG);
+                    carbs += Math.max(0, r.carbsG);
+                }
                 LinearLayout summary = Ui.card(a, 18, 0);
                 summary.setPadding(Ui.dpi(a, 16), Ui.dpi(a, 14), Ui.dpi(a, 16), Ui.dpi(a, 14));
                 LinearLayout srow = Ui.row(a);
@@ -146,6 +151,10 @@ public final class HistorySheet {
                 srow.addView(scol, Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 srow.addView(Ui.pill(a, "AI 估算", Ui.ACCENT_SOFT, Ui.ACCENT));
                 summary.addView(srow);
+                if (protein + fat + carbs > 0) {
+                    TextView macro = Ui.text(a, "蛋白 约 " + protein + "g · 脂肪 约 " + fat + "g · 碳水 约 " + carbs + "g（AI 粗略估算）", 11.5f, Ui.MUTED, Ui.STYLE_REGULAR);
+                    summary.addView(macro, withTop(a, 8));
+                }
                 body.addView(summary);
 
                 if (records.isEmpty()) {
@@ -214,6 +223,11 @@ public final class HistorySheet {
         LinearLayout.LayoutParams rlp = Ui.matchWidth();
         rlp.topMargin = Ui.dpi(a, 6);
         mid.addView(Ui.text(a, Dates.timeHM(r.timestamp) + " · 约 " + r.lowKcal + "–" + r.highKcal + " kcal", 11.5f, Ui.MUTED_LIGHT, Ui.STYLE_REGULAR), rlp);
+        if (r.proteinG + r.fatG + r.carbsG > 0) {
+            LinearLayout.LayoutParams mlpMacro = Ui.matchWidth();
+            mlpMacro.topMargin = Ui.dpi(a, 3);
+            mid.addView(Ui.text(a, "蛋白 " + r.proteinG + "g · 脂肪 " + r.fatG + "g · 碳水 " + r.carbsG + "g", 11.5f, Ui.MUTED, Ui.STYLE_REGULAR), mlpMacro);
+        }
         row.addView(mid, mlp);
 
         LinearLayout right = Ui.column(a);

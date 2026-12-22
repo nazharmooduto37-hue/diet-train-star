@@ -4,25 +4,41 @@ import static com.diettrainstar.app.data.Models.ExerciseStyle.*;
 import static com.diettrainstar.app.data.Models.FieldMode.*;
 import static com.diettrainstar.app.data.Models.Regions.*;
 
+import android.content.Context;
+import android.content.res.AssetManager;
+
 import com.diettrainstar.app.data.Models.Exercise;
 import com.diettrainstar.app.data.Models.ExerciseStyle;
 import com.diettrainstar.app.data.Models.FieldMode;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
- * 动作库：覆盖大众与小众训练动作，按身体部位分类。
- * 动画为应用内原创的程序化简化示意动画（CC BY 4.0），离线内置。
+ * 动作库：内置 122 个精心编写的动作 + 从 assets/exercise_extras.json 载入的 1,292 个扩充动作
+ * （数据与中文说明来自 MIT 许可的 hasaneyldrm/exercises-dataset 与 wangmuerxiao/exercises-dataset-zh，
+ * 不包含其受限媒体）。
+ *
+ * 动画优先使用 assets/exercise_media 下许可清晰的公开演示素材（Everkinetic 线稿 CC BY-SA 3.0、
+ * CDC 公共领域 GIF、Wikimedia Commons CC BY-SA 4.0 GIF）；没有合适素材的动作使用本项目原创的
+ * 程序化简化示意动画（CC BY 4.0）补位。全部离线内置。
  */
 public final class ExerciseCatalog {
     private ExerciseCatalog() {}
 
     private static final List<Exercise> ALL = new ArrayList<>();
     private static final Map<String, Exercise> BY_ID = new LinkedHashMap<>();
+    private static boolean extrasLoaded = false;
 
     public static final String[] CATEGORIES = {
             "手臂", "腿部", "胸", "背", "肩", "核心", "全身", "有氧", "爆发力", "拉伸"
@@ -60,6 +76,14 @@ public final class ExerciseCatalog {
                                boolean explosive, String unit, int step, String primary, String... secondary) {
         return add(new Exercise(id, name, category, subGroup, targets, equipment, tips, WEIGHT_DURATION,
                 style, variant, explosive, unit, step, primary, secondary));
+    }
+
+    /** 握力器类动作：只记录 kg 力度（存于 weightKg），不记录次数或时长。 */
+    private static Exercise forceKg(String id, String name, String category, String subGroup, String targets,
+                                    String equipment, String tips, ExerciseStyle style, int variant,
+                                    boolean explosive, String primary, String... secondary) {
+        return add(new Exercise(id, name, category, subGroup, targets, equipment, tips, FORCE_KG,
+                style, variant, explosive, "", 0, primary, secondary));
     }
 
     static {
@@ -108,8 +132,8 @@ public final class ExerciseCatalog {
                 "掌心朝下，前臂支撑在大腿上；手腕向上抬起再缓慢下放，重量宜轻。", WRIST, 1, false, FOREARMS);
         wd("wrist_roller", "腕滚轴", "手臂", "前臂", "前臂屈伸肌群", "腕滚轴、绳索",
                 "双手握住滚轴，交替转动将重物卷起再控制放下；大臂保持不动。", WRIST, 2, false, "秒", 5, FOREARMS);
-        reps("grip_squeezer", "握力器挤压", "手臂", "前臂", "前臂屈肌群、握力", "握力器",
-                "将握力器完全握合后停顿一秒，再缓慢张开；手腕保持中立。", WRIST, 3, false, FOREARMS);
+        forceKg("grip_squeezer", "握力器挤压", "手臂", "前臂", "前臂屈肌群、握力", "握力器",
+                "握力器看的是 kg 力度，不是次数：将握力器握合到最大阻力并停顿一秒，记录峰值握力（kg），再缓慢张开；手腕保持中立。", WRIST, 3, false, FOREARMS);
         wd("farmers_walk", "农夫行走", "手臂", "前臂", "前臂、斜方肌、核心", "哑铃、壶铃",
                 "双手提重物，肩胛下沉、核心收紧；小步稳定行走，身体不要左右晃动。", SWING, 5, false, "秒", 5, FOREARMS, TRAPS, ABS, GLUTES);
 
@@ -337,6 +361,109 @@ public final class ExerciseCatalog {
         dur("foam_roll_back", "泡沫轴上背放松", "拉伸", "放松恢复", "背阔肌、斜方肌、肩部", "泡沫轴",
                 "仰卧将泡沫轴置于上背，双手托头；缓慢上下滚动并轻转身体，避开腰椎与颈部。", ROLL, 3, false, "秒", 5, LATS, TRAPS, SHOULDERS);
     }
+
+    /** 在 App.onCreate 中调用：载入扩充动作与离线演示素材清单（只执行一次）。 */
+    public static synchronized void loadExtras(Context context) {
+        if (extrasLoaded || context == null) return;
+        extrasLoaded = true;
+        AssetManager assets = context.getAssets();
+        try {
+            String json = readAsset(assets, "exercise_extras.json");
+            JSONObject root = new JSONObject(json);
+            JSONArray arr = root.optJSONArray("extras");
+            if (arr != null) {
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject o = arr.optJSONObject(i);
+                    if (o == null) continue;
+                    String id = o.optString("id", "");
+                    String name = o.optString("name", "");
+                    if (id.isEmpty() || name.isEmpty() || BY_ID.containsKey(id)) continue;
+                    FieldMode fm;
+                    try { fm = FieldMode.valueOf(o.optString("fieldMode", "REPS")); }
+                    catch (Exception e) { fm = FieldMode.REPS; }
+                    ExerciseStyle st;
+                    try { st = ExerciseStyle.valueOf(o.optString("style", "CURL")); }
+                    catch (Exception e) { st = ExerciseStyle.CURL; }
+                    String primary = o.optString("primary", "abs");
+                    List<String> sec = new ArrayList<>();
+                    JSONArray secArr = o.optJSONArray("secondary");
+                    if (secArr != null) {
+                        for (int k = 0; k < secArr.length(); k++) {
+                            String r = secArr.optString(k, "");
+                            if (!r.isEmpty()) sec.add(r);
+                        }
+                    }
+                    Exercise e = new Exercise(id, name, o.optString("category", "全身"),
+                            o.optString("subGroup", "综合"), o.optString("targetMuscles", ""),
+                            o.optString("equipment", "自重"), o.optString("tips", ""), fm, st,
+                            o.optInt("variant", 0), o.optBoolean("explosive", false),
+                            o.optString("durationUnit", ""), o.optInt("durationStep", 1),
+                            primary, sec.toArray(new String[0]));
+                    e.builtIn = false;
+                    ALL.add(e);
+                    BY_ID.put(id, e);
+                }
+            }
+            sortCatalog();
+            applyMediaManifest(assets);
+        } catch (Exception e) {
+            // 资源缺失或损坏时仍保留内置动作，应用其余功能不受影响
+        }
+    }
+
+    private static void applyMediaManifest(AssetManager assets) {
+        try {
+            String json = readAsset(assets, "exercise_media.json");
+            JSONObject root = new JSONObject(json);
+            JSONObject items = root.optJSONObject("items");
+            if (items == null) return;
+            JSONArray names = items.names();
+            if (names == null) return;
+            for (int i = 0; i < names.length(); i++) {
+                String id = names.optString(i);
+                Exercise ex = BY_ID.get(id);
+                if (ex == null) continue;
+                JSONObject m = items.optJSONObject(id);
+                if (m == null) continue;
+                ex.mediaId = m.optString("mediaId", "");
+                ex.mediaFrames = m.optInt("frames", 0);
+                ex.mediaCredit = m.optString("credit", "");
+                ex.mediaLicense = m.optString("license", "");
+                ex.mediaLicenseUrl = m.optString("licenseUrl", "");
+                ex.mediaSourceUrl = m.optString("sourceUrl", "");
+            }
+        } catch (Exception ignored) { }
+    }
+
+    private static String readAsset(AssetManager assets, String name) throws Exception {
+        InputStream is = assets.open(name);
+        try {
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = is.read(buf)) != -1) bos.write(buf, 0, n);
+            return new String(bos.toByteArray(), StandardCharsets.UTF_8);
+        } finally {
+            is.close();
+        }
+    }
+
+    private static void sortCatalog() {
+        final List<String> order = java.util.Arrays.asList(CATEGORIES);
+        Collections.sort(ALL, new Comparator<Exercise>() {
+            @Override public int compare(Exercise a, Exercise b) {
+                int ca = order.indexOf(a.category);
+                int cb = order.indexOf(b.category);
+                if (ca != cb) return Integer.compare(ca < 0 ? 99 : ca, cb < 0 ? 99 : cb);
+                int sg = a.subGroup.compareTo(b.subGroup);
+                if (sg != 0) return sg;
+                if (a.builtIn != b.builtIn) return a.builtIn ? -1 : 1;
+                return a.name.compareTo(b.name);
+            }
+        });
+    }
+
+    public static int count() { return ALL.size(); }
 
     public static List<Exercise> all() {
         return Collections.unmodifiableList(ALL);

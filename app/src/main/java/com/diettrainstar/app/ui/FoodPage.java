@@ -62,6 +62,8 @@ public final class FoodPage extends FrameLayout {
     private TextView totalNumber;
     private TextView totalDate;
     private TextView totalCount;
+    private TextView macroSummary;
+    private TextView analyzeTitle, analyzeSub;
     private LinearLayout suggestionsBox;
     private LinearLayout recordsBox;
     private TextView recordsHeaderCount;
@@ -74,6 +76,7 @@ public final class FoodPage extends FrameLayout {
     private int overlayMode = 0; // 0 权限, 1 相机错误
     private String stateButtonLabel = "重新授权";
     private String currentPhotoPath = "";
+    private boolean pendingNeedsClarify = false;
     private final Runnable storeListener = new Runnable() { @Override public void run() { refresh(); } };
 
     public FoodPage(MainActivity host) {
@@ -226,14 +229,14 @@ public final class FoodPage extends FrameLayout {
         pb.setIndeterminate(true);
         pb.setIndeterminateTintList(ColorStateList.valueOf(Ui.WHITE));
         analyzeOverlay.addView(pb, new LinearLayout.LayoutParams(Ui.dpi(host, 34), Ui.dpi(host, 34)));
-        TextView aTitle = Ui.text(host, "DeepSeek 正在识别…", 15f, Ui.WHITE, Ui.STYLE_MEDIUM);
+        analyzeTitle = Ui.text(host, "DeepSeek 正在识别…", 15f, Ui.WHITE, Ui.STYLE_MEDIUM);
         LinearLayout.LayoutParams atlp = Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         atlp.topMargin = Ui.dpi(host, 10);
-        analyzeOverlay.addView(aTitle, atlp);
-        TextView aSub = Ui.text(host, "正在识别食物并估算折中保守热量", 12f, 0xCCFFFFFF, Ui.STYLE_REGULAR);
+        analyzeOverlay.addView(analyzeTitle, atlp);
+        analyzeSub = Ui.text(host, "正在识别食物并估算热量与蛋白/脂肪/碳水", 12f, 0xCCFFFFFF, Ui.STYLE_REGULAR);
         LinearLayout.LayoutParams aslp = Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         aslp.topMargin = Ui.dpi(host, 5);
-        analyzeOverlay.addView(aSub, aslp);
+        analyzeOverlay.addView(analyzeSub, aslp);
         cameraArea.addView(analyzeOverlay, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         analyzeOverlay.setVisibility(View.GONE);
 
@@ -273,6 +276,11 @@ public final class FoodPage extends FrameLayout {
         LinearLayout.LayoutParams bllp = Ui.matchWidth();
         bllp.topMargin = Ui.dpi(host, 6);
         totalCard.addView(badgeLine, bllp);
+
+        macroSummary = Ui.text(host, "蛋白 / 脂肪 / 碳水：等待第一条记录", 12f, Ui.INK_SOFT, Ui.STYLE_MEDIUM);
+        LinearLayout.LayoutParams mslp = Ui.matchWidth();
+        mslp.topMargin = Ui.dpi(host, 10);
+        totalCard.addView(macroSummary, mslp);
 
         View div = new View(host);
         div.setBackgroundColor(Ui.LINE);
@@ -493,27 +501,49 @@ public final class FoodPage extends FrameLayout {
             return;
         }
         currentPhotoPath = photoPath;
+        pendingNeedsClarify = false;
         analyzing = true;
+        analyzeTitle.setText("DeepSeek 正在识别…");
+        analyzeSub.setText("正在识别食物并估算热量与蛋白/脂肪/碳水");
         analyzeOverlay.setVisibility(View.VISIBLE);
         updateShutter();
-        DeepSeekClient.analyze(photoPath, new DeepSeekClient.Callback() {
+        DeepSeekClient.analyze(photoPath, buildAnalysisCallback(photoPath));
+    }
+
+    private void startRecalculate(final String photoPath, final FoodRecord previous, final String answer) {
+        if (photoPath == null || photoPath.isEmpty() || previous == null) return;
+        analyzing = true;
+        pendingNeedsClarify = true;
+        analyzeTitle.setText("正在重新估算…");
+        analyzeSub.setText("已结合你的确认，重新计算热量与蛋白/脂肪/碳水");
+        analyzeOverlay.setVisibility(View.VISIBLE);
+        updateShutter();
+        DeepSeekClient.recalculate(photoPath, previous, answer, buildAnalysisCallback(photoPath));
+    }
+
+    private DeepSeekClient.Callback buildAnalysisCallback(final String photoPath) {
+        return new DeepSeekClient.Callback() {
             @Override public void onSuccess(FoodRecord record) {
                 if (host.isDestroyed() || host.isFinishing()) return;
                 analyzing = false;
                 analyzeOverlay.setVisibility(View.GONE);
-                record.photoPath = photoPath;
-                store.clearPendingPhoto();
-                store.ensureDay();
-                store.addFoodRecord(record);
-                if (!pageActive) cameraControllerStop();
                 updateShutter();
-                refreshPendingUi();
-                host.showSnackbar("已记入今日 · " + record.kcal + " kcal（AI 估算）", null, null, 2800);
+                if (record.needsClarify) {
+                    // 模糊食物：不自动入账，保留照片并弹出确认问答
+                    store.setPendingPhoto(photoPath);
+                    pendingNeedsClarify = true;
+                    if (!pageActive) cameraControllerStop();
+                    refreshPendingUi();
+                    showClarifySheet(record, photoPath);
+                    return;
+                }
+                commitRecord(record, photoPath);
             }
 
             @Override public void onError(String message, boolean configError) {
                 if (host.isDestroyed() || host.isFinishing()) return;
                 analyzing = false;
+                pendingNeedsClarify = false;
                 analyzeOverlay.setVisibility(View.GONE);
                 store.setPendingPhoto(photoPath);
                 if (!pageActive) cameraControllerStop();
@@ -524,6 +554,37 @@ public final class FoodPage extends FrameLayout {
                 } else {
                     host.showSnackbar(message, "重试", new Runnable() { @Override public void run() { retryPending(); } }, 5600);
                 }
+            }
+        };
+    }
+
+    private void commitRecord(FoodRecord record, final String photoPath) {
+        record.photoPath = photoPath;
+        store.clearPendingPhoto();
+        pendingNeedsClarify = false;
+        store.ensureDay();
+        store.addFoodRecord(record);
+        if (!pageActive) cameraControllerStop();
+        updateShutter();
+        refreshPendingUi();
+        String msg = "已记入今日 · " + record.kcal + " kcal";
+        if (record.proteinG + record.fatG + record.carbsG > 0) {
+            msg += "（蛋白 " + record.proteinG + "g）";
+        }
+        host.showSnackbar(msg, null, null, 3000);
+    }
+
+    private void showClarifySheet(final FoodRecord record, final String photoPath) {
+        if (host.isDestroyed() || host.isFinishing()) return;
+        FoodClarifySheet.show(host, record, new FoodClarifySheet.Listener() {
+            @Override public void onAnswer(String answer) {
+                if (host.isDestroyed() || host.isFinishing()) return;
+                startRecalculate(photoPath, record, answer);
+            }
+
+            @Override public void onDismiss() {
+                pendingNeedsClarify = true;
+                refreshPendingUi();
             }
         });
     }
@@ -540,7 +601,8 @@ public final class FoodPage extends FrameLayout {
             host.showKeyRequiredDialog();
             return;
         }
-        // 即使相机当前未就绪，也允许重试已保留的照片
+        pendingNeedsClarify = false;
+        // 即使相机当前未就绪，也允许重试已保留的照片（待确认的照片会重新识别并再次提问）
         startAnalysis(path);
     }
 
@@ -557,12 +619,19 @@ public final class FoodPage extends FrameLayout {
         if (!has && p != null && !p.isEmpty()) {
             store.clearPendingPhoto();
         }
-        pendingPill.setVisibility(has ? View.VISIBLE : View.GONE);
-        badgeRow.setVisibility(has ? View.GONE : View.VISIBLE);
-        if (has) {
-            pendingText.setText(store.apiKey().isEmpty()
-                    ? "识别失败 · 照片已保留 · 配置密钥后重试"
-                    : "识别失败 · 照片已保留 · 点此重试");
+        boolean showPill = has && !analyzing;
+        pendingPill.setVisibility(showPill ? View.VISIBLE : View.GONE);
+        badgeRow.setVisibility(has && !analyzing ? View.GONE : View.VISIBLE);
+        if (showPill) {
+            if (pendingNeedsClarify) {
+                pendingText.setText("待确认 · 照片已保留 · 点此继续");
+                pendingPill.setContentDescription("继续确认保留的照片");
+            } else {
+                pendingText.setText(store.apiKey().isEmpty()
+                        ? "识别失败 · 照片已保留 · 配置密钥后重试"
+                        : "识别失败 · 照片已保留 · 点此重试");
+                pendingPill.setContentDescription("重试识别上次保留的照片");
+            }
         }
     }
 
@@ -577,10 +646,20 @@ public final class FoodPage extends FrameLayout {
         LocalDate today = LocalDate.now();
         totalDate.setText("今日累计 · " + Dates.displayCN(today));
         List<FoodRecord> foods = store.foodsOn(Dates.todayKey());
-        int total = 0;
-        for (FoodRecord r : foods) total += Math.max(0, r.kcal);
+        int total = 0, protein = 0, fat = 0, carbs = 0;
+        for (FoodRecord r : foods) {
+            total += Math.max(0, r.kcal);
+            protein += Math.max(0, r.proteinG);
+            fat += Math.max(0, r.fatG);
+            carbs += Math.max(0, r.carbsG);
+        }
         totalNumber.setText(String.valueOf(total));
         totalCount.setText(foods.size() + " 条记录");
+        if (protein + fat + carbs > 0) {
+            macroSummary.setText("蛋白 约 " + protein + "g · 脂肪 约 " + fat + "g · 碳水 约 " + carbs + "g · AI 粗略估算");
+        } else {
+            macroSummary.setText("蛋白 / 脂肪 / 碳水：新识别会自动给出粗略估算");
+        }
         refreshSuggestions(foods, total);
         refreshRecords(foods);
         refreshPendingUi();
@@ -690,10 +769,16 @@ public final class FoodPage extends FrameLayout {
         LinearLayout.LayoutParams rlp = Ui.matchWidth();
         rlp.topMargin = Ui.dpi(host, 5);
         mid.addView(Ui.text(host, "约 " + r.lowKcal + "–" + r.highKcal + " kcal", 11.5f, Ui.MUTED, Ui.STYLE_REGULAR), rlp);
+        String macroLine = r.proteinG + r.fatG + r.carbsG > 0
+                ? "蛋白 " + r.proteinG + "g · 脂肪 " + r.fatG + "g · 碳水 " + r.carbsG + "g"
+                : "宏量营养未估算";
+        LinearLayout.LayoutParams mcp = Ui.matchWidth();
+        mcp.topMargin = Ui.dpi(host, 3);
+        mid.addView(Ui.text(host, macroLine, 11.5f, Ui.INK_SOFT, Ui.STYLE_MEDIUM), mcp);
         LinearLayout.LayoutParams tlp = Ui.matchWidth();
         tlp.topMargin = Ui.dpi(host, 3);
         String conf = "high".equals(r.confidence) ? "置信度高" : ("low".equals(r.confidence) ? "置信度低" : "置信度中");
-        mid.addView(Ui.text(host, Dates.timeHM(r.timestamp) + " · " + conf, 11f, Ui.MUTED_LIGHT, Ui.STYLE_REGULAR), tlp);
+        mid.addView(Ui.text(host, Dates.timeHM(r.timestamp) + " · " + conf + " · 宏量为粗略估算", 11f, Ui.MUTED_LIGHT, Ui.STYLE_REGULAR), tlp);
         mainRow.addView(mid, mlp);
 
         LinearLayout right = Ui.column(host);

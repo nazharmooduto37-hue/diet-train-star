@@ -6,6 +6,14 @@ tools/backup_data/
 tools/ui.xml
 tools/desktop_*.png
 tools/*.log
+tools/datasets/
+tools/media_cache/
+tools/wger/exerciseinfo_all.json
+tools/wger/lineart_files.json
+tools/wger/everkinetic_page1.json
+tools/wger/everkinetic_titles.json
+__pycache__/
+*.pyc
 
 # 本地测试签名密钥不纳入公开仓库
 keystore.jks

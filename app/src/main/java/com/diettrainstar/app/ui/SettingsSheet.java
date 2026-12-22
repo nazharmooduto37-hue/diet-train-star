@@ -144,19 +144,20 @@ public final class SettingsSheet {
         // ---------------- 关于与许可 ----------------
         body.addView(sectionTitle(a, "动作动画与许可", "来源与再分发许可"));
         TextView license = Ui.text(a,
-                "动作动画：本应用内全部动作循环动画均为本项目原创的程序化简化示意动画，统一风格、离线内置，不依赖第三方图片或视频。\n" +
-                "来源：饮食训练星原创绘制。许可：CC BY 4.0（允许再分发，需保留署名）。\n" +
-                "动作要点参考公开运动解剖学常识整理，仅作动作提示，不构成医疗建议。",
+                "动作演示素材：优先使用许可清晰的公开演示素材——Everkinetic 线稿动作动画（CC BY-SA 3.0）、美国 CDC 动作 GIF（公共领域）、Wikimedia Commons 动作 GIF（CC BY-SA 4.0）。素材已离线裁切为帧序列，每个动作详情页都标注作者、许可与来源页。\n" +
+                "没有合适公开素材的动作，使用本项目原创的程序化简化示意动画（CC BY 4.0，来源：饮食训练星原创绘制）。\n" +
+                "动作数据与中文说明参考 hasaneyldrm/exercises-dataset 与 wangmuerxiao/exercises-dataset-zh（MIT，仅数据文本，不含其受限媒体）。完整归属清单见仓库 README 与 assets/exercise_media/ATTRIBUTION.md。\n" +
+                "动作要点仅作动作提示，不构成医疗建议。",
                 12.5f, Ui.MUTED, Ui.STYLE_REGULAR);
         body.addView(license, withTop(a, 8));
 
         TextView aboutProgress = Ui.text(a,
-                "进步可视：耐力、肌肉力、爆发力数值由训练记录按简化模型自动推算（0–100），用于观察自身趋势，不是医疗或运动能力诊断；没有训练数据的部位不会填充进度。\n" +
-                "饮食建议：基于当天已记录内容自动生成，信息不足时会明确说明；热量均为 AI 估算，实际数值受食材、份量与烹饪用油影响。\n" +
+                "进步可视：按手臂、肩颈、胸部、背部、躯干、臀部、腿部七大肌群分类的折线图；蓝=耐力、黄=肌肉力、红=爆发力（0–100），由训练记录按简化模型自动推算，用于观察自身趋势，不是医疗或运动能力诊断；没有训练数据的部位只显示空状态，不绘制虚构折线。\n" +
+                "饮食建议：基于当天已记录内容自动生成，信息不足时会明确说明；热量与蛋白/脂肪/碳水均为 AI 粗略估算，实际数值受食材、份量与烹饪用油影响。\n" +
                 "数据与隐私：饮食记录、动作记录、计时偏好与密钥仅保存在本机；除你主动拍照调用 DeepSeek 识别外，不上传任何数据。无广告、无强制登录、无社交与商城。",
                 12.5f, Ui.MUTED, Ui.STYLE_REGULAR);
         body.addView(aboutProgress, withTop(a, 12));
-        TextView version = Ui.text(a, "饮食训练星 · Android 1.0.0", 12f, Ui.MUTED_LIGHT, Ui.STYLE_MEDIUM);
+        TextView version = Ui.text(a, "饮食训练星 · Android 1.1.0", 12f, Ui.MUTED_LIGHT, Ui.STYLE_MEDIUM);
         body.addView(version, withTop(a, 16));
 
         sv.addView(body, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));

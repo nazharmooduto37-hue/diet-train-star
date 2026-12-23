@@ -64,7 +64,7 @@ No media from Gym visual, exercisedb.dev, wger.de, or other sources without a cl
 
 ## 3. 本项目原创内容
 
-- 122 个内置动作的名称、分类、动作要点与肌肉映射为本项目原创整理。
+- 本版本动作库**不包含任何应用自编动作**：全部 1,314 个动作的名称、分类、分类标签、目标肌群、器械与动作说明均来自第 1 节列出的 MIT 专业动作数据集（仅做了字段映射、去重与中文名整理）。
 - 没有匹配到公开素材的动作使用本项目原创的程序化简化示意动画（Canvas 绘制），来源：饮食训练星原创绘制，许可 **CC BY 4.0** — https://creativecommons.org/licenses/by/4.0/
 - 其余应用代码、界面、图标为本项目原创。
 

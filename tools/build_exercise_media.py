@@ -42,70 +42,10 @@ OUT_MANIFEST = os.path.join(ASSETS, "exercise_media.json")
 UA = "DietTrainStar-media-builder/1.1 (https://github.com/nazharmooduto37-hue/diet-train-star; local offline fixture)"
 
 # 手工把内置动作对应到 Everkinetic 线稿对（成对帧）
-BUILTIN_EV = {
-    "barbell_curl": "Standing-biceps-curl",
-    "alt_dumbbell_curl": "Alternate-bicep-curl",
-    "hammer_curl": "Bicep-hammer-curl",
-    "concentration_curl": "Concentration-curls",
-    "preacher_curl": "Preacher-curl",
-    "incline_curl": "Incline-biceps-curl",
-    "reverse_curl": "Biceps-curl-reverse",
-    "cable_curl": "High-cable-curls",
-    "spider_curl": "Spider-curl",
-    "rope_pushdown": "Triceps-pushdown-with-rope",
-    "skull_crusher": "Lying-triceps-extension",
-    "overhead_tricep_ext": "Seated-overhead-triceps-extension",
-    "single_overhead_cable": "Standing-one-arm-triceps-extension",
-    "dumbbell_kickback": "Triceps-kickback",
-    "parallel_bar_dip": "Tricep-dips",
-    "close_pushup": "Close-triceps-pushup",
-    "bench_dip": "Bench-dips",
-    "seated_leg_curl": "Seated-leg-curl",
-    "barbell_hip_thrust": "Bridge",
-    "glute_bridge": "Bridge",
-    "seated_calf_raise": "Seated-calf-raise",
-    "donkey_calf_raise": "Donkey-calf-raises",
-    "barbell_bench_press": "Bench-press",
-    "dumbbell_bench_press": "Dumbbell-bench-press",
-    "incline_dumbbell_press": "Dumbbell-incline-bench-press",
-    "dumbbell_fly": "Dumbbell-flys",
-    "cable_crossover": "Cable-crossover",
-    "pushup": "Push-up",
-    "lat_pulldown": "Wide-grip-lat-pull-down",
-    "pullup": "Chin-ups",
-    "barbell_row": "Reverse-grip-bent-over-rows",
-    "seated_cable_row": "Cable-seated-rows",
-    "tbar_row": "T-bar-row",
-    "straight_arm_pulldown": "Straight-arm-push-down",
-    "inverted_row": "Body-row",
-    "back_extension": "Hyperextensions",
-    "seated_dumbbell_press": "Dumbbell-shoulder-press",
-    "arnold_press": "Arnold-press",
-    "lateral_raise": "Dumbbell-lateral-raises",
-    "front_raise": "Dumbbell-front-raises",
-    "barbell_shrug": "Barbell-shrugs",
-    "side_plank": "Side-plank",
-    "ab_wheel": "Ab-rollout",
-    "conventional_deadlift": "Dead-lifts",
-    "romanian_deadlift": "Romanian-deadlift",
-    "donkey_calf_raise": "Donkey-calf-raises",
-    "glute_bridge": "Bridge",
-    "barbell_squat": "Squats",
-}
+BUILTIN_EV = {}
 
 # 用 CDC 公共领域 GIF / Wikimedia GIF 覆盖（真实多帧动画）
-CDC_BUILTIN = {
-    "crunch": "Abdominal curl",
-    "machine_chest_press": "Chest press",
-    "chest_shoulder_stretch": "Chest stretch",
-    "grip_squeezer": "Grip strength",
-    "hip_abduction": "Hip abduction",
-    "leg_extension": "Knee extension",
-    "dumbbell_lunge": "Lunge",
-    "overhead_press": "Overhead press",
-    "barbell_squat": "Squat",
-    "standing_calf_raise": "Toe stand",
-}
+CDC_BUILTIN = {}
 CDC_EXTRA = {
     "hz_0294": "Biceps curl",           # 哑铃肱二头肌弯举
     "hz_0586": "Knee curl",             # 杠杆机仰卧腿弯举
@@ -116,11 +56,11 @@ CDC_EXTRA = {
     "hz_0120": "Upward row",            # 杠铃直立划船
     "hz_0659": "Wallpushup",            # 俯卧撑（墙）
     "hz_1365": "Backstretch",           # 上背拉伸
+    "hz_2288": "Grip strength",           # 杠杆机握力器手（kg 力度）
+    "hz_0854": "Grip strength",           # 负重站姿手挤压（kg 力度）
 }
 COMMONS_EXTRA = {
-    "burpee": "File:Burpees.gif",
-    "stationary_bike": "File:Man on an Exercise Bike GIF Animation Loop.gif",
-    "treadmill_run": "File:Man on a Treadmill GIF Animation Loop.gif",
+    "hz_1160": "File:Burpees.gif",
 }
 
 

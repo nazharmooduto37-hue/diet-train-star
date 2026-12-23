@@ -1,267 +1,6 @@
 {
  "version": 1,
  "items": {
-  "ab_wheel": {
-   "mediaId": "ev_ab_rollout",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ab-rollout-1.png",
-   "title": "Ab-rollout"
-  },
-  "alt_dumbbell_curl": {
-   "mediaId": "ev_alternate_bicep_curl",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alternate-bicep-curl-1.png",
-   "title": "Alternate-bicep-curl"
-  },
-  "arnold_press": {
-   "mediaId": "ev_arnold_press",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arnold-press-1.png",
-   "title": "Arnold-press"
-  },
-  "back_extension": {
-   "mediaId": "ev_hyperextensions",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyperextensions-1.png",
-   "title": "Hyperextensions"
-  },
-  "barbell_bench_press": {
-   "mediaId": "ev_bench_press",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bench-press-1.png",
-   "title": "Bench-press"
-  },
-  "barbell_curl": {
-   "mediaId": "ev_standing_biceps_curl",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standing-biceps-curl-1.gif",
-   "title": "Standing-biceps-curl"
-  },
-  "barbell_hip_thrust": {
-   "mediaId": "ev_bridge",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge-1.png",
-   "title": "Bridge"
-  },
-  "barbell_row": {
-   "mediaId": "ev_reverse_grip_bent_over_rows",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reverse-grip-bent-over-rows-1.png",
-   "title": "Reverse-grip-bent-over-rows"
-  },
-  "barbell_shrug": {
-   "mediaId": "ev_barbell_shrugs",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barbell-shrugs-1.png",
-   "title": "Barbell-shrugs"
-  },
-  "barbell_squat": {
-   "mediaId": "cdc_squat",
-   "frames": 7,
-   "credit": "CDC · Public domain · Wikimedia Commons",
-   "license": "Public domain",
-   "licenseUrl": "https://www.cdc.gov/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASquat-CDC_strength_training_for_older_adults.gif",
-   "title": "Squat"
-  },
-  "bench_dip": {
-   "mediaId": "ev_bench_dips",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bench-dips-1.png",
-   "title": "Bench-dips"
-  },
-  "burpee": {
-   "mediaId": "wm_burpees",
-   "frames": 8,
-   "credit": "Wensceslao · CC BY-SA 4.0 · Wikimedia Commons",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABurpees.gif",
-   "title": "File:Burpees.gif"
-  },
-  "cable_crossover": {
-   "mediaId": "ev_cable_crossover",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cable-crossover-1.png",
-   "title": "Cable-crossover"
-  },
-  "cable_curl": {
-   "mediaId": "ev_high_cable_curls",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:High-cable-curls-1.gif",
-   "title": "High-cable-curls"
-  },
-  "chest_shoulder_stretch": {
-   "mediaId": "cdc_chest_stretch",
-   "frames": 5,
-   "credit": "CDC · Public domain · Wikimedia Commons",
-   "license": "Public domain",
-   "licenseUrl": "https://www.cdc.gov/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AChest_stretch-CDC_strength_training_for_older_adults.gif",
-   "title": "Chest stretch"
-  },
-  "close_pushup": {
-   "mediaId": "ev_close_triceps_pushup",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Close-triceps-pushup-1.png",
-   "title": "Close-triceps-pushup"
-  },
-  "concentration_curl": {
-   "mediaId": "ev_concentration_curls",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Concentration-curls-1.png",
-   "title": "Concentration-curls"
-  },
-  "conventional_deadlift": {
-   "mediaId": "ev_dead_lifts",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dead-lifts-1.png",
-   "title": "Dead-lifts"
-  },
-  "crunch": {
-   "mediaId": "cdc_abdominal_curl",
-   "frames": 8,
-   "credit": "CDC · Public domain · Wikimedia Commons",
-   "license": "Public domain",
-   "licenseUrl": "https://www.cdc.gov/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAbdominal_curl-CDC_strength_training_for_older_adults.gif",
-   "title": "Abdominal curl"
-  },
-  "donkey_calf_raise": {
-   "mediaId": "ev_donkey_calf_raises",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Donkey-calf-raises-1.png",
-   "title": "Donkey-calf-raises"
-  },
-  "dumbbell_bench_press": {
-   "mediaId": "ev_dumbbell_bench_press",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dumbbell-bench-press-1.png",
-   "title": "Dumbbell-bench-press"
-  },
-  "dumbbell_fly": {
-   "mediaId": "ev_dumbbell_flys",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dumbbell-flys-1.png",
-   "title": "Dumbbell-flys"
-  },
-  "dumbbell_kickback": {
-   "mediaId": "ev_triceps_kickback",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triceps-kickback-1.gif",
-   "title": "Triceps-kickback"
-  },
-  "dumbbell_lunge": {
-   "mediaId": "cdc_lunge",
-   "frames": 7,
-   "credit": "CDC · Public domain · Wikimedia Commons",
-   "license": "Public domain",
-   "licenseUrl": "https://www.cdc.gov/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALunge-CDC_strength_training_for_older_adults.gif",
-   "title": "Lunge"
-  },
-  "front_raise": {
-   "mediaId": "ev_dumbbell_front_raises",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dumbbell-front-raises-1.png",
-   "title": "Dumbbell-front-raises"
-  },
-  "glute_bridge": {
-   "mediaId": "ev_bridge",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge-1.png",
-   "title": "Bridge"
-  },
-  "grip_squeezer": {
-   "mediaId": "cdc_grip_strength",
-   "frames": 2,
-   "credit": "CDC · Public domain · Wikimedia Commons",
-   "license": "Public domain",
-   "licenseUrl": "https://www.cdc.gov/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGrip_strength-CDC_strength_training_for_older_adults.gif",
-   "title": "Grip strength"
-  },
-  "hammer_curl": {
-   "mediaId": "ev_bicep_hammer_curl",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicep-hammer-curl-1.png",
-   "title": "Bicep-hammer-curl"
-  },
-  "hip_abduction": {
-   "mediaId": "cdc_hip_abduction",
-   "frames": 2,
-   "credit": "CDC · Public domain · Wikimedia Commons",
-   "license": "Public domain",
-   "licenseUrl": "https://www.cdc.gov/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHip_abduction-CDC_strength_training_for_older_adults.gif",
-   "title": "Hip abduction"
-  },
   "hz_0002": {
    "mediaId": "ev_side_bend",
    "frames": 2,
@@ -280,6 +19,26 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standing-triceps-extension-1.gif",
    "title": "Standing-triceps-extension"
   },
+  "hz_0025": {
+   "mediaId": "ev_bench_press",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bench-press-1.png",
+   "title": "Bench-press",
+   "remappedFrom": "barbell_bench_press"
+  },
+  "hz_0027": {
+   "mediaId": "ev_reverse_grip_bent_over_rows",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reverse-grip-bent-over-rows-1.png",
+   "title": "Reverse-grip-bent-over-rows",
+   "remappedFrom": "barbell_row"
+  },
   "hz_0030": {
    "mediaId": "ev_close_grip_bench_press",
    "frames": 2,
@@ -288,6 +47,26 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Close-grip-bench-press-1.png",
    "title": "Close-grip-bench-press"
+  },
+  "hz_0031": {
+   "mediaId": "ev_standing_biceps_curl",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standing-biceps-curl-1.gif",
+   "title": "Standing-biceps-curl",
+   "remappedFrom": "barbell_curl"
+  },
+  "hz_0032": {
+   "mediaId": "ev_dead_lifts",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dead-lifts-1.png",
+   "title": "Dead-lifts",
+   "remappedFrom": "conventional_deadlift"
   },
   "hz_0033": {
    "mediaId": "ev_decline_bench_press",
@@ -334,6 +113,16 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Front-raise-and-pullover-1.gif",
    "title": "Front-raise-and-pullover"
   },
+  "hz_0043": {
+   "mediaId": "cdc_squat",
+   "frames": 7,
+   "credit": "CDC · Public domain · Wikimedia Commons",
+   "license": "Public domain",
+   "licenseUrl": "https://www.cdc.gov/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASquat-CDC_strength_training_for_older_adults.gif",
+   "title": "Squat",
+   "remappedFrom": "barbell_squat"
+  },
   "hz_0047": {
    "mediaId": "ev_incline_bench_press",
    "frames": 2,
@@ -342,6 +131,16 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Incline-bench-press-1.png",
    "title": "Incline-bench-press"
+  },
+  "hz_0060": {
+   "mediaId": "ev_lying_triceps_extension",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lying-triceps-extension-1.gif",
+   "title": "Lying-triceps-extension",
+   "remappedFrom": "skull_crusher"
   },
   "hz_0061": {
    "mediaId": "ev_lying_triceps_extension",
@@ -415,6 +214,16 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barbell-rear-delt-row-1.png",
    "title": "Barbell-rear-delt-row"
   },
+  "hz_0080": {
+   "mediaId": "ev_biceps_curl_reverse",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Biceps-curl-reverse-1.png",
+   "title": "Biceps-curl-reverse",
+   "remappedFrom": "reverse_curl"
+  },
   "hz_0085": {
    "mediaId": "ev_romanian_deadlift",
    "frames": 2,
@@ -441,6 +250,16 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seated-overhead-triceps-extension-1.gif",
    "title": "Seated-overhead-triceps-extension"
+  },
+  "hz_0095": {
+   "mediaId": "ev_barbell_shrugs",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barbell-shrugs-1.png",
+   "title": "Barbell-shrugs",
+   "remappedFrom": "barbell_shrug"
   },
   "hz_0108": {
    "mediaId": "ev_standing_barbell_calf_raise",
@@ -486,6 +305,16 @@
    "licenseUrl": "https://www.cdc.gov/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AUpward_row-CDC_strength_training_for_older_adults.gif",
    "title": "Upward row"
+  },
+  "hz_0129": {
+   "mediaId": "ev_bench_dips",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bench-dips-1.png",
+   "title": "Bench-dips",
+   "remappedFrom": "bench_dip"
   },
   "hz_0151": {
    "mediaId": "ev_bench_press",
@@ -550,6 +379,16 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Preacher-curl-1.gif",
    "title": "Preacher-curl"
   },
+  "hz_0201": {
+   "mediaId": "ev_triceps_pushdown_with_rope",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triceps-pushdown-with-rope-1.gif",
+   "title": "Triceps-pushdown-with-rope",
+   "remappedFrom": "rope_pushdown"
+  },
   "hz_0215": {
    "mediaId": "ev_cable_seated_rear_lateral_raise",
    "frames": 2,
@@ -576,6 +415,16 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standing-one-arm-triceps-extension-1.gif",
    "title": "Standing-one-arm-triceps-extension"
+  },
+  "hz_0238": {
+   "mediaId": "ev_straight_arm_push_down",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Straight-arm-push-down-1.png",
+   "title": "Straight-arm-push-down",
+   "remappedFrom": "straight_arm_pulldown"
   },
   "hz_0241": {
    "mediaId": "ev_triceps_pushdown",
@@ -604,6 +453,16 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chin-ups-1.png",
    "title": "Chin-ups"
   },
+  "hz_0259": {
+   "mediaId": "ev_close_triceps_pushup",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Close-triceps-pushup-1.png",
+   "title": "Close-triceps-pushup",
+   "remappedFrom": "close_pushup"
+  },
   "hz_0262": {
    "mediaId": "ev_cross_body_crunch",
    "frames": 2,
@@ -621,6 +480,26 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Decline-sit-up-1.png",
    "title": "Decline-sit-up"
+  },
+  "hz_0284": {
+   "mediaId": "ev_donkey_calf_raises",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Donkey-calf-raises-1.png",
+   "title": "Donkey-calf-raises",
+   "remappedFrom": "donkey_calf_raise"
+  },
+  "hz_0289": {
+   "mediaId": "ev_dumbbell_bench_press",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dumbbell-bench-press-1.png",
+   "title": "Dumbbell-bench-press",
+   "remappedFrom": "dumbbell_bench_press"
   },
   "hz_0290": {
    "mediaId": "ev_dumbbell_bench_press",
@@ -676,6 +555,36 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Decline-triceps-extension-1.png",
    "title": "Decline-triceps-extension"
   },
+  "hz_0308": {
+   "mediaId": "ev_dumbbell_flys",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dumbbell-flys-1.png",
+   "title": "Dumbbell-flys",
+   "remappedFrom": "dumbbell_fly"
+  },
+  "hz_0310": {
+   "mediaId": "ev_dumbbell_front_raises",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dumbbell-front-raises-1.png",
+   "title": "Dumbbell-front-raises",
+   "remappedFrom": "front_raise"
+  },
+  "hz_0313": {
+   "mediaId": "ev_bicep_hammer_curl",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicep-hammer-curl-1.png",
+   "title": "Bicep-hammer-curl",
+   "remappedFrom": "hammer_curl"
+  },
   "hz_0314": {
    "mediaId": "ev_dumbbell_incline_bench_press",
    "frames": 2,
@@ -694,6 +603,16 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Incline-biceps-curl-1.gif",
    "title": "Incline-biceps-curl"
   },
+  "hz_0318": {
+   "mediaId": "ev_incline_biceps_curl",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Incline-biceps-curl-1.gif",
+   "title": "Incline-biceps-curl",
+   "remappedFrom": "incline_curl"
+  },
   "hz_0325": {
    "mediaId": "ev_dumbbell_raise",
    "frames": 2,
@@ -711,6 +630,36 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Incline-triceps-extension-1.gif",
    "title": "Incline-triceps-extension"
+  },
+  "hz_0333": {
+   "mediaId": "ev_triceps_kickback",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triceps-kickback-1.gif",
+   "title": "Triceps-kickback",
+   "remappedFrom": "dumbbell_kickback"
+  },
+  "hz_0334": {
+   "mediaId": "ev_dumbbell_lateral_raises",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dumbbell-lateral-raises-1.png",
+   "title": "Dumbbell-lateral-raises",
+   "remappedFrom": "lateral_raise"
+  },
+  "hz_0336": {
+   "mediaId": "cdc_lunge",
+   "frames": 7,
+   "credit": "CDC · Public domain · Wikimedia Commons",
+   "license": "Public domain",
+   "licenseUrl": "https://www.cdc.gov/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALunge-CDC_strength_training_for_older_adults.gif",
+   "title": "Lunge",
+   "remappedFrom": "dumbbell_lunge"
   },
   "hz_0345": {
    "mediaId": "ev_lying_one_arm_rear_lateral_raise",
@@ -919,6 +868,26 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flutter-kicks-1.png",
    "title": "Flutter-kicks"
   },
+  "hz_0489": {
+   "mediaId": "ev_hyperextensions",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyperextensions-1.png",
+   "title": "Hyperextensions",
+   "remappedFrom": "back_extension"
+  },
+  "hz_0499": {
+   "mediaId": "ev_body_row",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Body-row-1.png",
+   "title": "Body-row",
+   "remappedFrom": "inverted_row"
+  },
   "hz_0523": {
    "mediaId": "ev_arnold_press",
    "frames": 2,
@@ -945,6 +914,16 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicep-curl-1.png",
    "title": "Bicep-curl"
+  },
+  "hz_0585": {
+   "mediaId": "cdc_knee_extension",
+   "frames": 8,
+   "credit": "CDC · Public domain · Wikimedia Commons",
+   "license": "Public domain",
+   "licenseUrl": "https://www.cdc.gov/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKnee_extension-CDC_strength_training_for_older_adults.gif",
+   "title": "Knee extension",
+   "remappedFrom": "leg_extension"
   },
   "hz_0586": {
    "mediaId": "cdc_knee_curl",
@@ -1000,6 +979,16 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:T-bar-row-1.png",
    "title": "T-bar-row"
   },
+  "hz_0652": {
+   "mediaId": "ev_chin_ups",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chin-ups-1.png",
+   "title": "Chin-ups",
+   "remappedFrom": "pullup"
+  },
   "hz_0653": {
    "mediaId": "ev_push_up",
    "frames": 2,
@@ -1026,6 +1015,26 @@
    "licenseUrl": "https://www.cdc.gov/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AWallpushup-CDC_strength_training_for_older_adults.gif",
    "title": "Wallpushup"
+  },
+  "hz_0662": {
+   "mediaId": "ev_push_up",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Push-up-1.png",
+   "title": "Push-up",
+   "remappedFrom": "pushup"
+  },
+  "hz_0710": {
+   "mediaId": "cdc_hip_abduction",
+   "frames": 2,
+   "credit": "CDC · Public domain · Wikimedia Commons",
+   "license": "Public domain",
+   "licenseUrl": "https://www.cdc.gov/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHip_abduction-CDC_strength_training_for_older_adults.gif",
+   "title": "Hip abduction",
+   "remappedFrom": "hip_abduction"
   },
   "hz_0748": {
    "mediaId": "ev_bench_press",
@@ -1090,6 +1099,16 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standing-leg-curl-1.png",
    "title": "Standing-leg-curl"
   },
+  "hz_0814": {
+   "mediaId": "ev_tricep_dips",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tricep-dips-1.gif",
+   "title": "Tricep-dips",
+   "remappedFrom": "parallel_bar_dip"
+  },
   "hz_0816": {
    "mediaId": "ev_seated_triceps_press",
    "frames": 2,
@@ -1098,6 +1117,16 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seated-triceps-press-1.gif",
    "title": "Seated-triceps-press"
+  },
+  "hz_0818": {
+   "mediaId": "ev_wide_grip_lat_pull_down",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wide-grip-lat-pull-down-1.gif",
+   "title": "Wide-grip-lat-pull-down",
+   "remappedFrom": "lat_pulldown"
   },
   "hz_0847": {
    "mediaId": "ev_seated_bicep_curl",
@@ -1135,6 +1164,56 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Weighted-sissy-squat-1.gif",
    "title": "Weighted-sissy-squat"
   },
+  "hz_0854": {
+   "mediaId": "cdc_grip_strength",
+   "frames": 2,
+   "credit": "CDC · Public domain · Wikimedia Commons",
+   "license": "Public domain",
+   "licenseUrl": "https://www.cdc.gov/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGrip_strength-CDC_strength_training_for_older_adults.gif",
+   "title": "Grip strength",
+   "remappedFrom": "grip_squeezer"
+  },
+  "hz_0857": {
+   "mediaId": "ev_ab_rollout",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ab-rollout-1.png",
+   "title": "Ab-rollout",
+   "remappedFrom": "ab_wheel"
+  },
+  "hz_0861": {
+   "mediaId": "ev_cable_seated_rows",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cable-seated-rows-1.png",
+   "title": "Cable-seated-rows",
+   "remappedFrom": "seated_cable_row"
+  },
+  "hz_0868": {
+   "mediaId": "ev_high_cable_curls",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:High-cable-curls-1.gif",
+   "title": "High-cable-curls",
+   "remappedFrom": "cable_curl"
+  },
+  "hz_1160": {
+   "mediaId": "wm_burpees",
+   "frames": 8,
+   "credit": "Wensceslao · CC BY-SA 4.0 · Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABurpees.gif",
+   "title": "File:Burpees.gif",
+   "remappedFrom": "burpee"
+  },
   "hz_1254": {
    "mediaId": "ev_bench_press",
    "frames": 2,
@@ -1152,6 +1231,16 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wide-grip-bench-press-1.png",
    "title": "Wide-grip-bench-press"
+  },
+  "hz_1270": {
+   "mediaId": "ev_cable_crossover",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cable-crossover-1.png",
+   "title": "Cable-crossover",
+   "remappedFrom": "cable_crossover"
   },
   "hz_1298": {
    "mediaId": "ev_one_arm_floor_press",
@@ -1179,6 +1268,16 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Decline-chest-press-1.png",
    "title": "Decline-chest-press"
+  },
+  "hz_1301": {
+   "mediaId": "cdc_chest_press",
+   "frames": 6,
+   "credit": "CDC · Public domain · Wikimedia Commons",
+   "license": "Public domain",
+   "licenseUrl": "https://www.cdc.gov/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AChest_press-CDC_strength_training_for_older_adults.gif",
+   "title": "Chest press",
+   "remappedFrom": "machine_chest_press"
   },
   "hz_1308": {
    "mediaId": "ev_wide_grip_bench_press",
@@ -1225,6 +1324,16 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Climbers-chin-up-1.png",
    "title": "Climbers-chin-up"
   },
+  "hz_1349": {
+   "mediaId": "ev_t_bar_row",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:T-bar-row-1.png",
+   "title": "T-bar-row",
+   "remappedFrom": "tbar_row"
+  },
   "hz_1365": {
    "mediaId": "cdc_backstretch",
    "frames": 3,
@@ -1242,6 +1351,16 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standing-barbell-calf-raise-1.gif",
    "title": "Standing-barbell-calf-raise"
+  },
+  "hz_1375": {
+   "mediaId": "cdc_toe_stand",
+   "frames": 2,
+   "credit": "CDC · Public domain · Wikimedia Commons",
+   "license": "Public domain",
+   "licenseUrl": "https://www.cdc.gov/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AToe_stand-CDC_strength_training_for_older_adults.gif",
+   "title": "Toe stand",
+   "remappedFrom": "standing_calf_raise"
   },
   "hz_1379": {
    "mediaId": "ev_seated_calf_raise",
@@ -1278,6 +1397,16 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seated-one-leg-calf-raise-1.gif",
    "title": "Seated-one-leg-calf-raise"
+  },
+  "hz_1409": {
+   "mediaId": "ev_bridge",
+   "frames": 2,
+   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge-1.png",
+   "title": "Bridge",
+   "remappedFrom": "barbell_hip_thrust"
   },
   "hz_1414": {
    "mediaId": "ev_one_arm_preacher_curl",
@@ -1567,6 +1696,16 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Close-grip-bench-press-1.png",
    "title": "Close-grip-bench-press"
   },
+  "hz_2288": {
+   "mediaId": "cdc_grip_strength",
+   "frames": 2,
+   "credit": "CDC · Public domain · Wikimedia Commons",
+   "license": "Public domain",
+   "licenseUrl": "https://www.cdc.gov/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGrip_strength-CDC_strength_training_for_older_adults.gif",
+   "title": "Grip strength",
+   "remappedFrom": "grip_squeezer"
+  },
   "hz_2294": {
    "mediaId": "ev_zottman_preacher_curl",
    "frames": 2,
@@ -1674,267 +1813,6 @@
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:One-arm-snatch-1.gif",
    "title": "One-arm-snatch"
-  },
-  "incline_curl": {
-   "mediaId": "ev_incline_biceps_curl",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Incline-biceps-curl-1.gif",
-   "title": "Incline-biceps-curl"
-  },
-  "incline_dumbbell_press": {
-   "mediaId": "ev_dumbbell_incline_bench_press",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dumbbell-incline-bench-press-1.png",
-   "title": "Dumbbell-incline-bench-press"
-  },
-  "inverted_row": {
-   "mediaId": "ev_body_row",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Body-row-1.png",
-   "title": "Body-row"
-  },
-  "lat_pulldown": {
-   "mediaId": "ev_wide_grip_lat_pull_down",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wide-grip-lat-pull-down-1.gif",
-   "title": "Wide-grip-lat-pull-down"
-  },
-  "lateral_raise": {
-   "mediaId": "ev_dumbbell_lateral_raises",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dumbbell-lateral-raises-1.png",
-   "title": "Dumbbell-lateral-raises"
-  },
-  "leg_extension": {
-   "mediaId": "cdc_knee_extension",
-   "frames": 8,
-   "credit": "CDC · Public domain · Wikimedia Commons",
-   "license": "Public domain",
-   "licenseUrl": "https://www.cdc.gov/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKnee_extension-CDC_strength_training_for_older_adults.gif",
-   "title": "Knee extension"
-  },
-  "machine_chest_press": {
-   "mediaId": "cdc_chest_press",
-   "frames": 6,
-   "credit": "CDC · Public domain · Wikimedia Commons",
-   "license": "Public domain",
-   "licenseUrl": "https://www.cdc.gov/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AChest_press-CDC_strength_training_for_older_adults.gif",
-   "title": "Chest press"
-  },
-  "overhead_press": {
-   "mediaId": "cdc_overhead_press",
-   "frames": 6,
-   "credit": "CDC · Public domain · Wikimedia Commons",
-   "license": "Public domain",
-   "licenseUrl": "https://www.cdc.gov/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AOverhead_press-CDC_strength_training_for_older_adults.gif",
-   "title": "Overhead press"
-  },
-  "overhead_tricep_ext": {
-   "mediaId": "ev_seated_overhead_triceps_extension",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seated-overhead-triceps-extension-1.gif",
-   "title": "Seated-overhead-triceps-extension"
-  },
-  "parallel_bar_dip": {
-   "mediaId": "ev_tricep_dips",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tricep-dips-1.gif",
-   "title": "Tricep-dips"
-  },
-  "preacher_curl": {
-   "mediaId": "ev_preacher_curl",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Preacher-curl-1.gif",
-   "title": "Preacher-curl"
-  },
-  "pullup": {
-   "mediaId": "ev_chin_ups",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chin-ups-1.png",
-   "title": "Chin-ups"
-  },
-  "pushup": {
-   "mediaId": "ev_push_up",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Push-up-1.png",
-   "title": "Push-up"
-  },
-  "reverse_curl": {
-   "mediaId": "ev_biceps_curl_reverse",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Biceps-curl-reverse-1.png",
-   "title": "Biceps-curl-reverse"
-  },
-  "romanian_deadlift": {
-   "mediaId": "ev_romanian_deadlift",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Romanian-deadlift-1.png",
-   "title": "Romanian-deadlift"
-  },
-  "rope_pushdown": {
-   "mediaId": "ev_triceps_pushdown_with_rope",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triceps-pushdown-with-rope-1.gif",
-   "title": "Triceps-pushdown-with-rope"
-  },
-  "seated_cable_row": {
-   "mediaId": "ev_cable_seated_rows",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cable-seated-rows-1.png",
-   "title": "Cable-seated-rows"
-  },
-  "seated_calf_raise": {
-   "mediaId": "ev_seated_calf_raise",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seated-calf-raise-1.gif",
-   "title": "Seated-calf-raise"
-  },
-  "seated_dumbbell_press": {
-   "mediaId": "ev_dumbbell_shoulder_press",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dumbbell-shoulder-press-1.png",
-   "title": "Dumbbell-shoulder-press"
-  },
-  "seated_leg_curl": {
-   "mediaId": "ev_seated_leg_curl",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seated-leg-curl-1.png",
-   "title": "Seated-leg-curl"
-  },
-  "side_plank": {
-   "mediaId": "ev_side_plank",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Side-plank-1.png",
-   "title": "Side-plank"
-  },
-  "single_overhead_cable": {
-   "mediaId": "ev_standing_one_arm_triceps_extension",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standing-one-arm-triceps-extension-1.gif",
-   "title": "Standing-one-arm-triceps-extension"
-  },
-  "skull_crusher": {
-   "mediaId": "ev_lying_triceps_extension",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lying-triceps-extension-1.gif",
-   "title": "Lying-triceps-extension"
-  },
-  "spider_curl": {
-   "mediaId": "ev_spider_curl",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spider-curl-1.gif",
-   "title": "Spider-curl"
-  },
-  "standing_calf_raise": {
-   "mediaId": "cdc_toe_stand",
-   "frames": 2,
-   "credit": "CDC · Public domain · Wikimedia Commons",
-   "license": "Public domain",
-   "licenseUrl": "https://www.cdc.gov/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AToe_stand-CDC_strength_training_for_older_adults.gif",
-   "title": "Toe stand"
-  },
-  "stationary_bike": {
-   "mediaId": "wm_man_on_an_exercise_bike_gif_animation_loop",
-   "frames": 8,
-   "credit": "VideoPlasty · CC BY-SA 4.0 · Wikimedia Commons",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMan_on_an_Exercise_Bike_GIF_Animation_Loop.gif",
-   "title": "File:Man on an Exercise Bike GIF Animation Loop.gif"
-  },
-  "straight_arm_pulldown": {
-   "mediaId": "ev_straight_arm_push_down",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Straight-arm-push-down-1.png",
-   "title": "Straight-arm-push-down"
-  },
-  "tbar_row": {
-   "mediaId": "ev_t_bar_row",
-   "frames": 2,
-   "credit": "Everkinetic · CC BY-SA 3.0 · Wikimedia Commons",
-   "license": "CC BY-SA 3.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:T-bar-row-1.png",
-   "title": "T-bar-row"
-  },
-  "treadmill_run": {
-   "mediaId": "wm_man_on_a_treadmill_gif_animation_loop",
-   "frames": 8,
-   "credit": "VideoPlasty · CC BY-SA 4.0 · Wikimedia Commons",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMan_on_a_Treadmill_GIF_Animation_Loop.gif",
-   "title": "File:Man on a Treadmill GIF Animation Loop.gif"
   }
  }
 }

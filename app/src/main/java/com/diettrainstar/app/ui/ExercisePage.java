@@ -569,6 +569,7 @@ public final class ExercisePage extends FrameLayout {
         infoBox.addView(infoLine("目标肌群", ex.targetMuscles), topLp(12));
         infoBox.addView(infoLine("所需器械", ex.equipment), topLp(7));
         infoBox.addView(infoLine("动作要点", ex.tips), topLp(7));
+        infoBox.addView(infoLine("动作数据", "hasaneyldrm/exercises-dataset（MIT）· 中文名：wangmuerxiao/exercises-dataset-zh（MIT 数据）"), topLp(7));
         if (ex.hasMedia()) {
             infoBox.addView(infoLine("演示素材", ex.mediaCredit), topLp(7));
             if (ex.mediaSourceUrl != null && !ex.mediaSourceUrl.isEmpty()) {
@@ -950,7 +951,10 @@ public final class ExercisePage extends FrameLayout {
             LinearLayout.LayoutParams tlp = Ui.matchWidth();
             tlp.topMargin = Ui.dpi(host, 12);
             card.addView(t, tlp);
-            TextView s = Ui.text(host, "保存第一组后，会自动汇总本次训练容量、历史最佳与近期趋势，不需要手动计算。", 12.5f, Ui.MUTED, Ui.STYLE_REGULAR);
+            TextView s = Ui.text(host, ex.fieldMode == FieldMode.FORCE_KG
+                            ? "保存第一组后，会自动汇总本次最大握力、历史最佳与近期趋势，不需要手动计算。"
+                            : "保存第一组后，会自动汇总本次训练容量、历史最佳与近期趋势，不需要手动计算。",
+                    12.5f, Ui.MUTED, Ui.STYLE_REGULAR);
             LinearLayout.LayoutParams slp = Ui.matchWidth();
             slp.topMargin = Ui.dpi(host, 6);
             card.addView(s, slp);

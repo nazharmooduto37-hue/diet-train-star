@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成动作库扩充数据（assets/exercise_extras.json）与索引（tools/exercises_index.json）。
+"""生成专业动作库数据（assets/exercise_catalog.json）与索引（tools/exercises_index.json）。
 
-数据来源（均为 MIT 许可的「数据/说明文本」，不含任何 Gym visual 媒体）：
+全部动作均来自公开专业动作数据集，不包含应用自编动作。数据来源（均为 MIT 许可的
+「数据/说明文本」，不含任何 Gym visual 媒体）：
 - hasaneyldrm/exercises-dataset: 动作名称、分类、肌群、器械、10 语说明（含中文）
 - wangmuerxiao/exercises-dataset-zh: 中文动作名称映射 name_zh.json
 
 用法：
-  python tools/build_exercise_extras.py --source-hasan <exercises.json> --source-names <name_zh.json>
+  python tools/build_exercise_catalog.py --source-hasan <exercises.json> --source-names <name_zh.json>
 """
 import argparse
 import json
@@ -18,7 +19,7 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DEFAULT_OUT = os.path.join(ROOT, "app", "src", "main", "assets", "exercise_extras.json")
+DEFAULT_OUT = os.path.join(ROOT, "app", "src", "main", "assets", "exercise_catalog.json")
 DEFAULT_INDEX = os.path.join(HERE, "exercises_index.json")
 
 CATEGORY_ORDER = ["手臂", "腿部", "胸", "背", "肩", "核心", "全身", "有氧", "爆发力", "拉伸"]
@@ -390,8 +391,8 @@ def main():
         hasan = json.load(f)
     with open(args.source_names, encoding="utf-8") as f:
         name_zh = json.load(f)
-    builtins = builtin_entries()
-    extras, index = build_extras(hasan, name_zh, builtins)
+    # 专业动作库不再混入任何应用自编动作
+    extras, index = build_extras(hasan, name_zh, [])
     if args.limit > 0:
         extras = extras[:args.limit]
         keep = {e["id"] for e in extras}
@@ -402,18 +403,18 @@ def main():
         "version": 1,
         "metadata": {
             "dataSource": "hasaneyldrm/exercises-dataset (MIT) + wangmuerxiao/exercises-dataset-zh (MIT data; media excluded)",
-            "builtinCount": len(builtins),
-            "extraCount": len(extras),
+            "exerciseCount": len(extras),
+            "selfAuthoredActions": 0,
         },
-        "extras": extras,
+        "exercises": extras,
     }
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(root, f, ensure_ascii=False, separators=(",", ":"))
     with open(args.index_out, "w", encoding="utf-8") as f:
-        json.dump({"builtins": [{"id": i, "name": n} for i, n in builtins], "extras": index}, f, ensure_ascii=False, indent=1)
+        json.dump({"builtins": [], "extras": index}, f, ensure_ascii=False, indent=1)
 
     from collections import Counter
-    print("builtins", len(builtins), "extras", len(extras), "total", len(builtins) + len(extras))
+    print("exercises", len(extras), "self-authored actions 0")
     print("categories", Counter(e["category"] for e in extras))
     print("modes", Counter(e["fieldMode"] for e in extras))
     print("equipment", Counter(e["equipment"] for e in extras).most_common(12))

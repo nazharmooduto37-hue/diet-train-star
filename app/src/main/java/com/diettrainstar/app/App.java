@@ -15,7 +15,7 @@ public class App extends Application {
         super.onCreate();
         Ui.init(this);
         Store.init(this);
-        ExerciseCatalog.loadExtras(this);
+        ExerciseCatalog.loadCatalog(this);
         NotificationManager nm = getSystemService(NotificationManager.class);
         if (nm != null) {
             NotificationChannel ch = new NotificationChannel(CHANNEL_TIMER,

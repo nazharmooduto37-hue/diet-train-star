@@ -144,10 +144,9 @@ public final class SettingsSheet {
         // ---------------- 关于与许可 ----------------
         body.addView(sectionTitle(a, "动作动画与许可", "来源与再分发许可"));
         TextView license = Ui.text(a,
-                "动作演示素材：优先使用许可清晰的公开演示素材——Everkinetic 线稿动作动画（CC BY-SA 3.0）、美国 CDC 动作 GIF（公共领域）、Wikimedia Commons 动作 GIF（CC BY-SA 4.0）。素材已离线裁切为帧序列，每个动作详情页都标注作者、许可与来源页。\n" +
-                "没有合适公开素材的动作，使用本项目原创的程序化简化示意动画（CC BY 4.0，来源：饮食训练星原创绘制）。\n" +
-                "动作数据与中文说明参考 hasaneyldrm/exercises-dataset 与 wangmuerxiao/exercises-dataset-zh（MIT，仅数据文本，不含其受限媒体）。完整归属清单见仓库 README 与 assets/exercise_media/ATTRIBUTION.md。\n" +
-                "动作要点仅作动作提示，不构成医疗建议。",
+                "专业动作数据：全部 1,314 个动作均来自公开专业动作数据集 hasaneyldrm/exercises-dataset（MIT）与 wangmuerxiao/exercises-dataset-zh（MIT 中文名数据），不包含应用自编动作；每个动作保留原始分类、目标肌群、器械与专业动作说明。\n" +
+                "动作演示素材：优先使用许可清晰的公开素材——Everkinetic 线稿（CC BY-SA 3.0）、美国 CDC 动作 GIF（公共领域）、Wikimedia Commons 动作 GIF（CC BY-SA 4.0）；每个详情页标注作者、许可与来源页。没有公开素材的动作使用原创程序化示意动画（CC BY 4.0）补位。\n" +
+                "完整归属清单见仓库 README、THIRD_PARTY_NOTICES.md 与 assets/exercise_media/ATTRIBUTION.md。动作要点仅作动作提示，不构成医疗建议。",
                 12.5f, Ui.MUTED, Ui.STYLE_REGULAR);
         body.addView(license, withTop(a, 8));
 
@@ -157,7 +156,7 @@ public final class SettingsSheet {
                 "数据与隐私：饮食记录、动作记录、计时偏好与密钥仅保存在本机；除你主动拍照调用 DeepSeek 识别外，不上传任何数据。无广告、无强制登录、无社交与商城。",
                 12.5f, Ui.MUTED, Ui.STYLE_REGULAR);
         body.addView(aboutProgress, withTop(a, 12));
-        TextView version = Ui.text(a, "饮食训练星 · Android 1.1.0", 12f, Ui.MUTED_LIGHT, Ui.STYLE_MEDIUM);
+        TextView version = Ui.text(a, "饮食训练星 · Android 1.2.0", 12f, Ui.MUTED_LIGHT, Ui.STYLE_MEDIUM);
         body.addView(version, withTop(a, 16));
 
         sv.addView(body, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
